@@ -14,7 +14,7 @@ Personal portfolio of Lorenzo Raphael S. Cabaero, BS Mechanical Engineering (Mec
   - a PID temperature-control simulator
   - 3D models built with three.js
 - **Leadership and experience:** ASHRAE, ASME, PSME and the Philippine Robotics Team, with event photos.
-- **Downloads:** the resume, the 10-page PDF portfolio and nine project papers in `docs/`, and project notebooks in `notebooks/`, all linked from the site.
+- **Downloads:** the resume, the 10-page PDF portfolio and ten project papers in `docs/`, and project notebooks in `notebooks/`, all linked from the site.
 
 ## Structure
 
