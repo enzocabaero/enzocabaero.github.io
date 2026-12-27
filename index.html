@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lorenzo Raphael Cabaero | Engineering portfolio</title>
+<meta name="description" content="Engineering portfolio of Lorenzo Raphael Cabaero, mechanical engineering (mechatronics) student at De La Salle University: CFD and FSI, FEA, CAD, PLC and PID controls, with live simulators and 3D models.">
+<link rel="canonical" href="https://enzocabaero.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://enzocabaero.github.io/">
+<meta property="og:title" content="Lorenzo Raphael Cabaero | Engineering portfolio">
+<meta property="og:description" content="Engineering portfolio of Lorenzo Raphael Cabaero, mechanical engineering (mechatronics) student at De La Salle University: CFD and FSI, FEA, CAD, PLC and PID controls, with live simulators and 3D models.">
+<meta property="og:image" content="https://enzocabaero.github.io/img/og-card.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/barlow-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1418);--ink:light-dark(#14191d,#e8edf0);--mute:light-dark(#56616a,#9aa7b0);--line:light-dark(#d5dce1,#26323a);--panel:light-dark(#f2f5f7,#151e24);--red:light-dark(#d8322a,#ff6a5c);--blue:light-dark(#1f5fd0,#6fa3ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Barlow,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed","Arial Narrow",sans-serif;line-height:1.05;margin:0;font-weight:700}
+h2{font-size:clamp(32px,4.2vw,48px)}
+a{color:inherit}img{max-width:100%;display:block}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.band{padding-block:clamp(36px,5vw,80px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);flex-wrap:wrap}
+header strong{font-family:"Barlow Condensed",sans-serif;font-size:22px;margin-inline-end:auto}
+header nav{display:flex;gap:4px;flex-wrap:wrap}
+@media(max-width:640px){header nav{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;margin-inline:-4px}header nav::-webkit-scrollbar{display:none}header nav a{white-space:nowrap;padding:10px 10px;flex:none}}
+header nav a{text-decoration:none;padding:10px 12px;border-radius:6px;color:var(--mute)}
+header nav a:hover{color:var(--ink);background:var(--panel)}
+</style>
+<header><div class="wrap">
+<strong>Lorenzo Raphael Cabaero</strong>
+<nav aria-label="Sections"><a href="#featured">Featured</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#path">Experience</a><a href="#awards">Awards</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(42px,5.6vw,76px);letter-spacing:-.01em}
+.hero .lede{font-size:clamp(18px,1.6vw,21px);max-width:34em;margin:18px 0 22px}
+.facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 26px;padding:0;list-style:none;color:var(--mute)}
+.facts b{color:var(--ink);font-weight:600}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid var(--ink);text-decoration:none;font-weight:600;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.tunnel{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--panel)}
+.tunnel canvas{display:block;width:100%;aspect-ratio:16/10}
+.ctrl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:14px 20px;align-items:end;padding:14px 16px;border-top:1px solid var(--line);background:var(--bg)}
+.ctrl label{display:block;font-size:14px;color:var(--mute)}
+.ctrl label output{color:var(--ink);font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--red);margin:0}
+.cl{font-family:"Barlow Condensed",sans-serif;text-align:end;line-height:1}
+.cl span{display:block;font-size:14px;font-family:Barlow,sans-serif;color:var(--mute);margin-bottom:4px}
+.cl b{font-size:34px}
+.note{font-size:13.5px;color:var(--mute);margin:8px 2px 0}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.ctrl{grid-template-columns:minmax(0,1fr)}.cl{text-align:start}}
+</style>
+<section class="band"><div class="wrap hero">
+<div>
+<h1>I simulate, build and test machines that fly and move.</h1>
+<p class="lede">Mechanical engineering student specializing in mechatronics at De La Salle University–Manila. My work runs from 3D CFD on a morphing UAV wing to PLC logic, CNC programs and hands-on fabrication.</p>
+<ul class="facts">
+<li><b>BS ME, Mechatronics</b>, graduating 2027</li>
+<li><b>First Honors</b> Dean's List</li>
+<li><b>2nd place</b>, FIRA RoboWorld Cup 2023, Germany</li>
+<li><b>Certified</b> in ANSYS Fluent</li>
+</ul>
+<div class="cta"><a class="btn" href="#work">See projects</a><a class="btn ghost" href="#contact">Get in touch</a><a class="btn ghost" href="docs/cabaero-resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a></div>
+</div>
+<figure style="margin:0">
+<div class="tunnel">
+<canvas id="flow" role="img" aria-label="Flow sketch around a NACA 0015 airfoil with a morphing trailing edge. Particles are colored by speed, blue slow and red fast."></canvas>
+<div class="ctrl">
+<label for="aoa">Angle of attack <output id="aoaV">4°</output><input id="aoa" type="range" min="-4" max="12" step="0.5" value="4"></label>
+<label for="morph">Trailing-edge morph <output id="morphV">3% chord</output><input id="morph" type="range" min="0" max="8" step="0.5" value="3"></label>
+<div class="cl"><span>Lift coefficient</span><b id="clV">0.00</b></div>
+</div>
+</div>
+<figcaption class="note">My thesis wing in miniature: a NACA 0015 section whose aft quarter bends like the FishBAC flap. Drag the sliders. Flow and lift come from a vortex-panel solution of the section. It is inviscid, so it does not stall; the thesis itself uses 3D RANS CFD.</figcaption>
+</figure>
+</div></section>
+
+<style>
+#featured{background:var(--bg)}
+.feat{border:1px solid var(--line);border-radius:8px;background:var(--bg);margin-bottom:28px;overflow:hidden}
+.feat:last-child{margin-bottom:0}
+.fh{display:flex;gap:16px 28px;justify-content:space-between;align-items:flex-start;padding:20px 22px 16px;flex-wrap:wrap}
+.fh>div{flex:1 1 26em;max-width:58em}
+.fh h3{font-family:"Barlow Condensed",sans-serif;font-size:clamp(24px,2.6vw,30px);margin:0}
+.fh p{margin:6px 0 0}.fh .fm{color:var(--mute);font-size:15px}
+.fopen{min-height:44px;padding:0 18px;border-radius:6px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer;flex:none}
+.fopen:hover{background:var(--ink);color:var(--bg)}
+.fbtn{display:flex;flex-wrap:wrap;gap:8px;flex:none}
+.fpdf{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;color:var(--blue);font-weight:600}
+.src{display:grid;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.src a{color:var(--blue);font-weight:600;min-height:32px;display:flex;align-items:center}
+.fviz>.vz{border-bottom:0;border-top:1px solid var(--line)}
+.f3{position:relative;border-top:1px solid var(--line);background:var(--panel)}
+.f3 canvas{display:block;width:100%;height:min(50vh,420px);cursor:grab}
+.f3 canvas:active{cursor:grabbing}
+.f3 .v3msg{inset:0 0 auto 0;height:min(50vh,420px)}
+.v3bar button:disabled{opacity:.45;cursor:not-allowed}
+#work{background:var(--panel)}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.head p{margin:8px 0 0;color:var(--mute);max-width:40em}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.status{min-height:24px;margin:14px 0 10px;color:var(--mute);font-size:15px}
+.status button{border:0;background:none;color:var(--blue);text-decoration:underline;cursor:pointer;padding:0 4px;min-height:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px}
+.card{display:flex;flex-direction:column;text-align:start;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0;cursor:pointer;overflow:hidden}
+.card:hover{border-color:var(--ink)}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover;background:#fff;border-bottom:1px solid var(--line)}
+.card .ph{aspect-ratio:16/10;display:grid;place-items:center;text-align:center;border-bottom:1px solid var(--line);font-family:"Barlow Condensed",sans-serif;font-size:44px;color:var(--red);background:repeating-linear-gradient(0deg,transparent 0 23px,var(--line) 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,var(--line) 23px 24px);padding:12px}
+.card .ph span{background:var(--bg);padding:6px 14px;line-height:1.05}
+.card .ph small{display:block;font-family:Barlow,sans-serif;font-size:14px;color:var(--mute)}
+.card .bd{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:24px}
+.card .meta{font-size:14px;color:var(--mute)}
+.card .key{margin-top:auto;padding-top:6px;font-weight:600}
+.card .key em{font-style:normal;color:var(--red)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.card .im{position:relative}
+.im .b3+.b3{inset-inline-start:auto;inset-inline-end:10px}
+.b3{position:absolute;inset-block-start:10px;inset-inline-start:10px;background:var(--red);color:#fff;font-size:13px;font-weight:600;padding:3px 9px;border-radius:4px}
+.tags span{font-size:13px;padding:2px 8px;border-radius:4px;background:var(--panel)}
+</style>
+<section class="band" id="featured"><div class="wrap">
+<div class="head"><div><h2>Featured projects</h2><p>Three projects you can try right here: run the flight computer logic, fill the rocket tank, and turn the shaft I analyzed.</p></div></div>
+<article class="feat">
+<div class="fh"><div><h3>Fly-by-wire PLC control logic</h3><p class="fm">LBYME4B · solo · ladder logic on an Allen-Bradley Pico PLC</p><p>I designed the logic of a 2-axis flight computer: NORMAL and DIRECT laws, envelope protection, sensor monitoring and fault latching. All 18 test cases passed. Move the sticks or run a test case.</p></div><div class="fbtn"><button type="button" class="fopen" data-id="fbw">Full project</button><a class="fpdf" href="docs/fly-by-wire-plc-logic.pdf" target="_blank" rel="noopener">Design report (PDF)</a></div></div>
+<div class="fviz" id="fvfbw"></div>
+</article>
+<article class="feat">
+<div class="fh"><div><h3>Cryogenic propellant loading automation</h3><p class="fm">MECENGI · team of 5 · I validated and tested the PLC program</p><p>A 10-rung program chills the line, fills the rocket tank in two stages and recovers boil-off gas. Turn on the inputs in order and watch each rung and valve respond.</p></div><div class="fbtn"><button type="button" class="fopen" data-id="cryo">Full project</button></div></div>
+<div class="fviz" id="fvcryo"></div>
+</article>
+<article class="feat">
+<div class="fh"><div><h3>Hoisting mechanism shaft FEA</h3><p class="fm">MADESN2 · team of 4 · I ran the finite element verification in CalculiX</p><p>The 1,290 mm AISI 1045 shaft carries a gear, a sheave and two bearings. My FEA confirmed the stress concentration factor of 2.71 and a fatigue safety factor of 2.07. Drag to turn the shaft.</p></div><div class="fbtn"><button type="button" class="fopen" data-id="shaft">Full project</button></div></div>
+<div class="f3"><canvas id="f3c" role="img" tabindex="0" aria-label="Interactive 3D model of shaft S3 with its gear, sheave and bearings. Drag or use the arrow keys to rotate."></canvas><div class="v3msg" id="f3m"></div>
+<div class="v3bar"><span id="f3hint">Drag to rotate · right-drag to pan · arrow keys rotate · gears, sheave and bearings are see-through for reference</span><div><button type="button" id="f3ov" aria-pressed="true" disabled>Gears and bearings</button><button type="button" id="f3lab" aria-pressed="true" disabled>Labels</button><button type="button" id="f3in" disabled>Zoom in</button><button type="button" id="f3out" disabled>Zoom out</button><button type="button" id="f3reset" disabled>Reset view</button></div></div></div>
+</article>
+</div></section>
+
+<section class="band" id="work"><div class="wrap">
+<div class="head">
+<div><h2>Projects</h2><p>Each card says what I did on that project. Open one for the method, results and images. The featured three are included here too. Cards marked 3D model open a model you can rotate; cards marked Interactive open a live simulator.</p></div>
+<div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
+</div>
+<div class="status" id="status" aria-live="polite"></div>
+<div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px 40px;margin-top:24px}
+.skills h3{font-size:22px;padding-bottom:8px;border-bottom:2px solid var(--ink);margin-bottom:10px}
+.skills ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sk{min-height:40px;padding:0 12px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.sk:hover{border-color:var(--ink)}
+.sk small{color:var(--mute);font-size:13px}
+.sk.lead{border-color:var(--red)}
+</style>
+<section class="band" id="skills"><div class="wrap">
+<h2>Skills, backed by projects</h2>
+<p style="color:var(--mute);max-width:44em;margin:10px 0 0">The number is how many projects here use that skill. Select one to see those projects. Red outlines mark the tools I'm certified in or use most.</p>
+<div class="skills" id="skillGrid"></div>
+</div></section>
+
+<style>
+#path{background:var(--ink);color:var(--bg);position:relative;isolation:isolate;overflow:hidden}
+.pbg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.pbg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.8s ease;filter:grayscale(.35)}
+.pbg img.on{opacity:1}
+.pbg::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--ink) 80%,transparent),color-mix(in srgb,var(--ink) 90%,transparent))}
+@media (prefers-reduced-motion:reduce){.pbg img{transition:none}}
+#path h2{color:var(--bg)}
+.tl{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:minmax(120px,190px) minmax(0,1fr);gap:8px 28px;padding:16px 0;border-top:1px solid color-mix(in srgb,var(--bg) 22%,transparent)}
+.when{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.lg{width:84px;height:84px;border-radius:8px;background:#fff;object-fit:contain;display:block}
+@media(max-width:640px){.when{flex-direction:row;align-items:center;gap:12px}.lg{width:56px;height:56px}}
+.tl time{font-family:"Barlow Condensed",sans-serif;font-size:19px;opacity:.75}
+.tl h3{font-size:24px}
+.tl p{margin:4px 0 0;opacity:.85;max-width:60em}
+.phs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ph{padding:0;border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);border-radius:6px;overflow:hidden;cursor:zoom-in;background:none;width:112px;height:76px}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph:hover{border-color:var(--bg)}
+#phd{border:0;padding:0;max-width:min(1100px,94vw);width:auto;background:var(--bg);color:var(--ink);border-radius:8px}
+#phd::backdrop{background:rgba(10,12,14,.8)}
+#phd figure{margin:0}#phd img{display:block;max-width:100%;max-height:74vh;margin:auto}
+#phd figcaption{padding:12px 16px 0;font-size:15px}
+.phbar{display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:10px 16px 14px;flex-wrap:wrap}
+.phbar span{margin-inline-end:auto;color:var(--mute);font-size:14px}
+.phbar button{min-height:44px;padding:0 14px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-weight:500}
+.bar{position:relative;height:6px;border-radius:3px;background:color-mix(in srgb,var(--bg) 16%,transparent);margin-top:10px;max-width:520px}
+.bar i{position:absolute;top:0;bottom:0;border-radius:3px;background:var(--red)}
+.axis{display:flex;justify-content:space-between;max-width:520px;font-size:13px;opacity:.65;margin-top:4px}
+@media(max-width:600px){.tl li{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="path"><div class="pbg" id="pbg" aria-hidden="true"><img alt=""><img alt=""></div><div class="wrap">
+<h2>Leadership and experience</h2>
+<p style="opacity:.8;max-width:44em;margin:10px 0 0">The red bar shows when each role ran, on one scale from 2023 to 2027.</p>
+<ol class="tl" id="tl"></ol>
+</div></section>
+
+<style>
+.aw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px 48px;margin-top:24px}
+.aw h3{font-size:22px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.aw ul{list-style:none;margin:0;padding:0}
+.aw li{padding:12px 0;border-bottom:1px solid var(--line)}
+.aw li b{display:block;font-weight:600}
+.aw li span{color:var(--mute);font-size:15px}
+.aw li.top b{color:var(--red)}
+</style>
+<section class="band" id="awards"><div class="wrap">
+<h2>Awards, certifications and writing</h2>
+<div class="aw">
+<div><h3>Honors and awards</h3><ul>
+<li class="top"><b>2nd Place, U19 Innovation and Business Category</b><span>FIRA RoboWorld Cup 2023, Germany</span></li>
+<li><b>Bronze Level Runner-Up, U19 Business and Innovation</b><span>FIRA RoboWorld Cup 2023 Philippine Preliminaries</span></li>
+<li><b>Technical Award, 2 kg BoxBot Category</b><span>Pilipinas Robotics Competition</span></li>
+<li><b>First Honors Dean's List</b><span>De La Salle University–Manila</span></li>
+<li><b>Best in Research Award</b><span>Information and Communication Technology High School</span></li>
+</ul></div>
+<div><h3>Certifications</h3><ul>
+<li class="top"><b>ANSYS Professional Certification: ANSYS Fluent</b><span>Ansys</span></li>
+<li><b>HVAC Training Program, Certificate of Completion</b><span>Fluor-DLSU, 2026</span></li>
+<li><b>MATLAB Onramp</b><span>MathWorks</span></li>
+<li><b>Learning Arduino: Foundations</b><span>LinkedIn Learning</span></li>
+<li><b>Responsive Web Design; Computer Programming</b><span>freeCodeCamp</span></li>
+</ul></div>
+<div><h3>Publications and submissions</h3><ul>
+<li><b><a href="https://aerospaceamerica.aiaa.org/departments/recognizing-and-overcoming-barriers-to-participation-in-stem/" target="_blank" rel="noopener">Recognizing and Overcoming Barriers to Participation in STEM</a></b><span>Aerospace America, April 2022 · co-author, AIAA K-12 Outreach Committee</span></li>
+<li><b>SafeQuake: MEMS Sensors as an Earthquake Detector and Rescue Beacon</b><span>FIRA World Summit 2023</span></li>
+<li class="top"><b>FishBAC morphing-wing CFD abstract</b><span>Submitted to AIAA AVIATION 2027 (team)</span></li>
+</ul></div>
+</div>
+</div></section>
+
+<style>
+#contact{border-top:1px solid var(--line)}
+.ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+.ct p{max-width:36em;color:var(--mute)}
+.rows{display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;justify-content:space-between;padding:12px 16px;border:1px solid var(--line);border-radius:8px}
+.row span{color:var(--mute);font-size:14px;display:block}
+.row b{font-weight:600;overflow-wrap:anywhere}
+.row button{min-height:44px;padding:0 14px;border-radius:6px;border:1.5px solid var(--ink);background:transparent;cursor:pointer;font-weight:600}
+.tb{margin-top:40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));border:1.5px solid var(--ink);font-size:14px}
+.tb div{padding:8px 12px;border-inline-end:1px solid var(--line)}
+.tb div span{display:block;color:var(--mute);font-size:13px}
+@media(max-width:760px){.ct{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="contact"><div class="wrap">
+<div class="ct">
+<div><h2>Let's talk about an internship</h2>
+<p>I'm looking for an engineering OJT where I can work hands-on with real hardware, especially in aerospace, controls or manufacturing. My long-term goal is to contribute to the advancement of engineering while building exciting projects along the way.</p></div>
+<div class="rows">
+<div class="row"><div><span>Email</span><b id="em">enzocabaero@gmail.com</b></div><button type="button" data-copy="em">Copy</button></div>
+<div class="row"><div><span>LinkedIn</span><b><a href="https://www.linkedin.com/in/lorenzocabaero-636781216" target="_blank" rel="noopener">linkedin.com/in/lorenzocabaero-636781216</a></b></div></div>
+<div class="row"><div><span>Resume</span><b><a href="docs/cabaero-resume.pdf" target="_blank" rel="noopener">View my resume (PDF)</a></b></div></div>
+<div class="row"><div><span>Portfolio</span><b><a href="docs/cabaero-engineering-portfolio.pdf" target="_blank" rel="noopener">View the PDF portfolio</a></b></div></div>
+<div class="row"><div><span>Based in</span><b>San Fernando, Pampanga and Manila, Philippines</b></div></div>
+</div>
+</div>
+<div class="tb" aria-label="Drawing title block">
+<div><span>Drawn by</span>Lorenzo Raphael S. Cabaero</div>
+<div><span>School</span>De La Salle University–Manila</div>
+<div><span>Program</span>BS ME, Mechatronics</div>
+<div><span>Revision</span>December 2026</div>
+</div>
+</div></section>
+
+<style>
+dialog{width:min(980px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(8,12,16,.6)}
+.dh{display:flex;gap:12px;align-items:start;justify-content:space-between;padding:18px 20px 12px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:2}
+.dh h3{font-size:clamp(26px,3vw,34px)}
+.dh p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.x{min-width:44px;min-height:44px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:22px;line-height:1}
+.gal{position:relative;background:#fff;border-bottom:1px solid var(--line)}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.track::-webkit-scrollbar{display:none}
+.track figure{flex:0 0 100%;scroll-snap-align:start;margin:0;display:flex;flex-direction:column}
+.track img{width:100%;height:min(52vh,460px);object-fit:contain;background:#fff}
+.track figcaption{font-size:14px;color:#56616a;padding:8px 16px 12px;background:#fff}
+.nav2{position:absolute;inset-inline:8px;top:calc(min(52vh,460px)/2 - 22px);display:flex;justify-content:space-between;pointer-events:none}
+.nav2 button{pointer-events:auto;min-width:44px;min-height:44px;border-radius:50%;border:1px solid #c9d1d6;background:rgba(255,255,255,.92);color:#14191d;cursor:pointer;font-size:20px}
+.db{padding:18px 20px 24px;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:24px}
+.db h4{font-family:"Barlow Condensed",sans-serif;font-size:20px;margin:14px 0 4px}
+.db h4:first-child{margin-top:0}
+.db ul{margin:0;padding-inline-start:20px}
+.db li{margin:4px 0}
+.side{border-inline-start:2px solid var(--red);padding-inline-start:16px}
+.side b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:28px;line-height:1.1;color:var(--red)}
+.side span{display:block;color:var(--mute);font-size:14px;margin-bottom:14px}
+@media(max-width:700px){.db{grid-template-columns:minmax(0,1fr)}}
+.vz{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px;padding:18px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+.vz h4{font-family:"Barlow Condensed",sans-serif;font-size:19px;margin:14px 0 6px}.vz h4:first-child{margin-top:0}
+.vz label{display:block;font-size:14px;color:var(--mute);margin-top:6px}.vz label output{color:var(--ink);font-weight:600}
+.row2{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.sw,.pb{min-height:44px;padding:0 12px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:14px;font-weight:500;text-align:start}
+.sw[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pre{display:flex;flex-wrap:wrap;gap:8px}
+.lamps{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-top:10px}
+.lamp{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.lamp i{width:14px;height:14px;border-radius:50%;background:var(--line);flex:none}
+.lamp.on i{background:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 22%,transparent)}
+[data-k=m14].on i,[data-k=m1].on i{background:#1aa060;box-shadow:0 0 0 4px rgba(26,160,96,.2)}
+.plane{width:100%;height:auto;display:block}
+.plane .ac{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.plane .cs{fill:var(--line);stroke:var(--ink);stroke-width:1;transition:transform .12s}.plane .cs.mv{fill:var(--red)}
+.lbl{font:12px Barlow,sans-serif;fill:var(--mute)}.big{font:600 22px "Barlow Condensed",sans-serif;fill:var(--ink)}
+[data-k=fscope]{display:block;width:100%;height:120px;margin-top:10px;color:var(--ink)}
+.vzn{font-size:14px;color:var(--mute);margin:8px 0 0}
+.pid{width:100%;height:auto;display:block}
+.pid .tk{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}.pid .lq{fill:#6fa3ff}.pid .mk{stroke:var(--mute);stroke-dasharray:3 3}
+.pid .ln{fill:none;stroke:var(--line);stroke-width:4}.pid .ln.on{stroke:var(--blue)}
+.pid .eq,.pid .vl{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}.pid .eq.on,.pid .vl.on{fill:var(--blue)}.pid .eqi{fill:var(--ink)}
+.pid .al{fill:var(--line)}.pid .al.on{fill:var(--red)}
+.rungs{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.rungs li{padding:6px 10px;border-radius:6px;background:var(--bg);border-inline-start:4px solid var(--line);font-size:14px}
+.rungs li b{font-family:"Barlow Condensed",sans-serif;font-size:15px;margin-inline-end:6px;color:var(--mute)}
+.rungs li span{display:block;font-size:13px;color:var(--mute)}
+.joyw{display:flex;gap:14px 18px;align-items:center;flex-wrap:wrap;margin:10px 0 4px}
+.joy{position:relative;width:min(230px,72vw);aspect-ratio:1;border-radius:14px;background:var(--bg);border:1.5px solid var(--line);touch-action:none;cursor:grab;container-type:size;flex:none;user-select:none;-webkit-user-select:none;
+ background-image:linear-gradient(var(--line),var(--line)),linear-gradient(var(--line),var(--line));background-size:1px 100%,100% 1px;background-position:center;background-repeat:no-repeat}
+.joy.drag{cursor:grabbing}.joy:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.jfz{position:absolute;inset:0;border-radius:12px;border:14.9cqw solid color-mix(in srgb,var(--red) 12%,transparent);pointer-events:none}
+.jdb{position:absolute;left:42.2%;top:42.2%;width:15.6%;height:15.6%;border:1.5px dashed var(--mute);border-radius:4px;pointer-events:none}
+.jl{position:absolute;font-size:11px;color:var(--mute);pointer-events:none;white-space:nowrap}
+.jt{top:7cqw;left:50%;transform:translateX(-50%)}.jb{bottom:7cqw;left:50%;transform:translateX(-50%)}
+.jlf,.jrt{top:50%;writing-mode:vertical-rl}.jlf{left:6.5cqw;transform:translateY(-50%) rotate(180deg)}.jrt{right:6.5cqw;transform:translateY(-50%)}
+.jknob{position:absolute;width:22%;height:22%;margin:-11% 0 0 -11%;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--ink) 70%,var(--bg)),var(--ink));box-shadow:0 3px 8px rgba(0,0,0,.35);transition:left .18s ease-out,top .18s ease-out;pointer-events:none}
+.joy.drag .jknob{transition:none}
+.jread{display:grid;gap:8px;font-size:14px;color:var(--mute);min-width:0;flex:1 1 150px}.jread output{color:var(--ink);font-weight:600}.jread small{font-size:13px}
+@media (prefers-reduced-motion:reduce){.jknob{transition:none}}
+.rungs.r2{grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr))}
+.vzfull{grid-column:1/-1}
+.cnote{margin-top:14px;padding:10px 12px;border-inline-start:4px solid var(--blue);background:var(--bg);border-radius:6px;color:var(--ink)}
+.rungs li.on{border-inline-start-color:var(--red)}.rungs li.on b{color:var(--red)}
+.plot{display:block;width:100%;height:280px;background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.plot .gr{stroke:var(--line);stroke-width:1}.plot .ax{font:11px Barlow,sans-serif;fill:var(--mute)}
+.plot .band{fill:color-mix(in srgb,var(--blue) 10%,transparent)}.plot .sp{stroke:var(--ink);stroke-dasharray:4 3}.plot .lim{stroke:var(--red);stroke-dasharray:5 4}
+.plot .cur{stroke:var(--red);stroke-width:1;opacity:.35}.plot .dot{fill:var(--red);stroke:var(--bg);stroke-width:2}.plot .tl{font:600 12px Barlow,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.met.run b{color:var(--mute)}
+.plot .door{fill:color-mix(in srgb,var(--red) 8%,transparent)}
+.sw:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:760px){.pidv>.vzc:last-child{order:-1}}
+.plot .ref{fill:none;stroke:var(--mute);stroke-width:2;stroke-dasharray:6 4}.plot .resp{fill:none;stroke:var(--red);stroke-width:2.5}
+.mets{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-top:10px}
+.met{padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
+.met b{display:block;font-family:"Barlow Condensed",sans-serif;font-size:24px}.met span{font-size:13px;color:var(--mute)}
+.met.no b{color:var(--red)}.met.ok b{color:#1a8a52}
+@media(max-width:760px){.vz{grid-template-columns:minmax(0,1fr)}}
+.v3{position:relative;border-bottom:1px solid var(--line);background:radial-gradient(ellipse at 50% 35%,light-dark(#ffffff,#1e2a32),light-dark(#e6ebef,#0b1115))}
+.v3 canvas{display:block;width:100%;height:min(56vh,480px);touch-action:none;cursor:grab}
+.v3 canvas:active{cursor:grabbing}
+.v3bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 16px;border-top:1px solid var(--line);background:var(--bg);font-size:14px;color:var(--mute)}
+.v3bar div{display:flex;gap:8px;flex-wrap:wrap}
+.v3bar button{min-height:40px;padding:0 14px;border-radius:6px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
+.v3bar button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.v3msg{position:absolute;inset:0;display:grid;place-items:center;font-size:15px;color:var(--mute);pointer-events:none;text-align:center;padding:16px}
+</style>
+<dialog id="phd" aria-label="Photo"><figure><img id="phImg" alt=""><figcaption id="phCap"></figcaption></figure><div class="phbar"><button type="button" id="phPv">Previous</button><span id="phN"></span><button type="button" id="phNx">Next</button><button type="button" id="phX">Close</button></div></dialog>
+<dialog id="dlg" aria-labelledby="dT">
+<div class="dh"><div><h3 id="dT"></h3><p id="dM"></p></div><button class="x" type="button" id="dX" aria-label="Close">×</button></div>
+<div id="viz" hidden></div>
+<div class="v3" id="v3" hidden><canvas id="v3c" role="img" tabindex="0" aria-label="Interactive 3D model. Drag or use the arrow keys to rotate, scroll or pinch to zoom."></canvas><div class="v3msg" id="v3m"></div><div class="v3bar"><span id="v3n">Drag to rotate · scroll or pinch to zoom · right-drag to pan</span><div><button type="button" id="v3spin" aria-pressed="true">Auto-rotate</button><button type="button" id="v3ov" aria-pressed="true" hidden>Gears and bearings</button><button type="button" id="v3lab" aria-pressed="true" hidden>Labels</button><button type="button" id="v3wire" aria-pressed="false">Wireframe</button><button type="button" id="v3reset">Reset view</button></div></div></div>
+<div class="gal" id="gal"><div class="track" id="track"></div><div class="nav2"><button type="button" id="pv" aria-label="Previous image">‹</button><button type="button" id="nx" aria-label="Next image">›</button></div></div>
+<div class="db"><div id="dBody"></div><div class="side" id="dSide"></div></div>
+</dialog>
+
+<script>
+{
+const P=[
+{id:'hangin',t:'HANGIN morphing-wing UAV',m:'Undergraduate thesis · team of 5 · 2026 to present',tags:['Simulation','Aerospace'],sk:['ANSYS Fluent','Ansys Mechanical','CFD','FEA','Meshing'],role:'3D CFD in ANSYS Fluent and one-way FSI structural analysis',key:['AIAA','abstract submitted'],
+ img:[['cfd_mid','Midspan velocity magnitude around the wing section (ANSYS Fluent)'],['cfd_wing','3D wing surface contour'],['fbac_def','One-way FSI deformation of the FishBAC structure, max 3.45 mm']],
+ s:[['Problem',['Hinged flaps add drag and gaps. A FishBAC (Fish Bone Active Camber) flap morphs smoothly instead, extending endurance for long maritime search-and-rescue flights.']],
+ ['Method',['Fully 3D RANS with the 4-equation Transition SST (γ-Reθ) model at Re ≈ 5×10⁴ to 1.5×10⁵.','Hybrid unstructured mesh with prism inflation layers (y⁺ ≤ 1) and a 3-level mesh independence study.','Extracted Cp distributions and CL,max; wind tunnel force-balance and flow-visualization tests planned.']],
+ ['Structure',['NACA 0015 section, TPU 95A flexible skin, CFRP spine and D-spar.','Mapped CFD pressure loads onto the rib and spine structure in Ansys Mechanical (one-way FSI).']]],
+ side:[['3.45 mm','max deformation under CFD loads'],['y⁺ ≤ 1','near-wall mesh resolution'],['AIAA AVIATION 2027','paper abstract submitted']]},
+{id:'shaft',proc:'s3',home:[.25,.55,1.45],note:'Shaft S3 rebuilt from the final design dimensions; gears, sheave and bearings are see-through for reference',t:'Hoisting mechanism shaft FEA',m:'MADESN2 machine design · team of 4 · Term 1, AY 2026–2027',tags:['Simulation'],sk:['CalculiX','FEA','Meshing','Machine design'],role:'Finite element verification of the critical shaft',key:['Kt = 2.71','matched the hand design'],
+ img:[['fea_model','Shaft S3 model with supports, loads and critical section'],['fea_stress','Von Mises stress near the bearing D fillet'],['fea_beam','FEA surface stress compared with beam theory']],
+ s:[['Problem',['Verify the weakest shaft of a motor, belt and gear hoist with a generator branch: 40 mm, 1,290 mm long, AISI 1045, with a 0.8 mm shoulder fillet at bearing D.']],
+ ['Method',['Linear static CalculiX model with separate bending and torsion steps for the fatigue check.','Quadratic tetrahedral mesh refined to 0.18 mm at the fillet (167,866 nodes); peak stress changed under 3% between the last two meshes.','Checked against hand calculations: bearing reactions matched within 0.01 N.']],
+ ['Result',['FEA Kt = 2.71 confirmed the 2.7 assumed in the hand design.','Fatigue safety factor 2.07 by Goodman (hand: 1.80); yield safety factor 6.65. Both pass the required 1.5.']]],
+ side:[['2.07','fatigue safety factor (required 1.5)'],['2.71','stress concentration factor'],['0.01 N','reaction match with hand calcs']]},
+{id:'tank',src:[["View the drawing set (PDF)", "docs/leopard-2a6-tank-drawings.pdf"]],model:'tank.glb',up:'z',t:'Leopard 2A6 tank scale model',m:'CAD final project · solo · July 2024',tags:['Design'],sk:['Onshape','CAD','Engineering drawings'],role:'Modeled every part, the assembly and the full drawing set',key:['8 sheets','A4 drawing set'],
+ img:[['cad_assembly','Exploded assembly and side view'],['cad_wheel','Road wheel drawing'],['cad_turret','Turret drawing']],
+ s:[['Scope',['Modeled a scale Leopard 2A6 main battle tank as 7 parts: side armor plates, track suspension, wheels, chassis, smoothbore main gun, turret and tracks.']],
+ ['Method',['Built parts in Onshape with extrudes, revolves, fillets, chamfers and circular patterns.','Assembled the model with an exploded view and a numbered parts list.','Produced an 8-sheet A4 drawing set with dimensions, title blocks and scales from 2:1 to 1:4.']]],
+ side:[['7','parts modeled'],['8','drawing sheets'],['2:1 to 1:4','scales used']]},
+{id:'fpv',src:[["Read the FEA report (PDF)", "docs/fpv-drone-frame-fea.pdf"], ["Read the CNC report (PDF)", "docs/fpv-drone-frame-cnc.pdf"]],model:'drone.glb',up:'z',tint:0x2b2f33,t:'FPV drone frame: FEA, CAD and CNC',m:'LBYME3C and LBYME3G · solo · April 2026',tags:['Simulation','Manufacturing','Design','Aerospace'],sk:['Ansys Mechanical','FEA','Meshing','Fusion 360','CNC/CAM','G-code','CAD'],role:'Static structural FEA, design, CNC programming and simulation',key:['FoS 34.4','in aluminum under hover loads'],
+ img:[['fpv_vm','Von Mises stress, aluminum alloy: 8.14 MPa peak at the arm-root fillets (ANSYS)'],['fpv_def','Total deformation, aluminum alloy: 0.102 mm at the arm tips'],['fpv_mesh','MultiZone hex-dominant mesh, 2 mm elements'],['cnc_toolpath','2D adaptive clearing toolpath (Fusion 360)'],['cnc_sim','Verify window output of the machining simulation']],
+ s:[['Static structural FEA (LBYME3C)',['Analyzed a 3 mm, 118 mm X-frame in ANSYS Mechanical under hover thrust (0.882 N per motor with a 2× dynamic factor), motor torque and gravity, fixed at the center standoffs.','MultiZone hex-dominant mesh with 2 mm elements, chosen after the automatic mesh failed.','Compared aluminum alloy with orthotropic carbon fiber.']],
+ ['FEA results',['Aluminum: 0.102 mm max deformation and 8.14 MPa peak stress at the arm-root fillets, a safety factor of 34.4.','Carbon fiber: 0.251 mm and 12.97 MPa, but a safety factor of about 270 and a 35% lighter frame (20.4 g vs 31.4 g).','Explained why the carbon case deflected more: fibers along one axis while the arms load several directions; real frames use woven layups.']],
+ ['CAD to CNC (LBYME3G)',['Modeled the chassis in Fusion 360 and set up the stock and two end mills (1/16 in and 1/4 in).','Generated pocketing and boring toolpaths in SpectraCAD, switched the pocket to 2D adaptive clearing for a more efficient path, merged both into one G-code program and verified it in simulation.']]],
+ side:[['34.4','safety factor, aluminum'],['8.14 MPa','peak von Mises stress'],['0.102 mm','max deformation'],['about 7 min','CNC cycle time']]},
+{id:'hammer',model:'hammer.glb',up:'z',tint:0xaab4bc,t:'Hammer heads on the lathe',m:'LBYME1E · with a partner · April 2024',tags:['Manufacturing'],sk:['Lathe','Machine shop'],role:'Turned two workpieces on the lathe',key:['Ø25 mm','shaft stock'],
+ img:[['lathe_hammer','Hammer head drawing with approved alterations']],
+ s:[['What I made',['Two modular hammer heads from Ø25 × 75 mm shaft stock.','Operations: facing, turning, tapering and a Ø9 mm through hole.','Worked to approved alterations of the end diameters to 24 mm.']]],
+ side:[['2','workpieces'],['4','operations']]},
+{id:'dog',model:'dog.glb',up:'z',tint:0xd9683a,t:'Mechanical dog',m:'LBYME1D · with a partner · November 2023',tags:['Manufacturing'],sk:['Machine shop','Bench work'],role:'Layout, cutting, drilling and assembly in metal and wood',key:['5 mm','counterbore fix'],
+ img:[['bench_dog','Finished mechanical dog'],['bench_dog2','Wooden parts during assembly']],
+ s:[['What I did',['Laid out, cut, drilled, chamfered and finished metal links and wooden parts.','Measured each part against the drawing.','Fixed bolts that were too short by counterboring 5 mm seats so the nuts sat flush.']]],
+ side:[['14','parts measured against drawings']]},
+{id:'fbw',src:[["Read the design report (PDF)", "docs/fly-by-wire-plc-logic.pdf"]],viz:'fbw',t:'Fly-by-wire PLC control logic',m:'LBYME4B experimental design report · solo · December 2026',tags:['Controls','Aerospace'],sk:['PLC programming','Ladder logic','Control systems'],role:'Sole designer: logic, ladder program, tests and report',key:['18 of 18','tests passed'],
+ img:[['fbw_flow','Scan logic for one actuator direction'],['fbw_block','System block diagram and I/O allocation'],['fbw_wave','Expected output for a pitch-up command under both laws']],
+ s:[['Problem',['Model the core logic of a 2-axis (pitch and roll) fly-by-wire flight computer on an Allen-Bradley Pico 1760-L12BWB PLC.']],
+ ['Design',['23-rung ladder program using 8 comparators, 6 timers, all 8 inputs and 4 outputs.','Dual control laws (NORMAL and DIRECT), sensor range monitoring, envelope protection, pulsed output gating, fault latching and interlocks.']],
+ ['Verification',['All 18 simulation cases passed with no opposing outputs.','A design review of the PicoSoft printout caught and fixed one wrong contact before testing.']]],
+ side:[['23','rungs'],['18 / 18','simulation cases passed'],['0','opposing outputs']]},
+{id:'cryo',viz:'cryo',t:'Cryogenic propellant loading automation',m:'MECENGI term paper · team of 5 · December 2026',tags:['Controls','Aerospace'],sk:['PLC programming','Ladder logic','Testing'],role:'Validation and testing of the PLC program in PicoSoft',key:['15','test cases run'],
+ img:[['cryo_timing','Simulated timing diagram for one loading cycle, T0 to T9'],['cryo_sim1','PicoSoft simulation state'],['cryo_sim2','PicoSoft simulation state during the loading sequence']],
+ s:[['Problem',['Automate rocket propellant loading (line chilldown, two-stage tank filling, pressure control) while recovering boil-off gas.']],
+ ['Design (team)',['10-rung ladder program on an Allen-Bradley Pico PLC driving the cryogenic pump, fast and slow fill valves, vent valve, boil-off compressor and alarm.']],
+ ['My validation and testing',['Tested the full loading cycle (10 steps, T0 to T9) and 5 fault-injection cases (F1 to F5) in PicoSoft.','Checked every state against the predicted outputs; all matched.']],
+ ['Result',["The team's 256-state check confirmed all 8 safety properties."]]],
+ side:[['10 + 5','normal steps and fault cases'],['8 / 8','safety properties held']]},
+{id:'safequake',proc:'safequake',note:'3D reconstruction from photos of the prototype, not the original CAD',t:'SafeQuake',m:'Philippine Robotics Team · team of 4 · FIRA RoboWorld Cup 2023',tags:['Robotics'],sk:['Arduino','IoT','Programming','Business plan'],role:'CIO and senior programmer: software, cloud and IT',key:['2nd place','FIRA, Germany'],
+ img:[['sq_device','SafeQuake prototype'],['sq_team','Philippine Robotics Team at FIRA 2023']],
+ s:[['Problem',['Alerts often come too late, home detectors are limited or expensive, and rescuers struggle to find people trapped under debris.']],
+ ['Solution',['A MEMS-sensor detector that sounds an alarm when shaking starts, then works as a rescue beacon.','SafeAlert system: SMS alerts with the user\u2019s GPS location go to local rescue units, backed by Arduino Cloud and an audible alarm.','Companion mobile app, rugged casing and a backup battery for power outages.']],
+ ['Business',['Co-wrote the business plan judged in the Innovation and Business category: target market, competitor review and go-to-market strategy.']]],
+ side:[['2nd','U19 Innovation and Business, FIRA 2023'],['Bronze','Philippine Preliminaries']]},
+{id:'solar',src:[["Read the term paper (PDF)", "docs/solar-irradiance-forecasting.pdf"], ["View the CNN-A-LSTM notebook", "https://github.com/enzocabaero/enzocabaero.github.io/blob/main/notebooks/solar-irradiance-cnn-a-lstm.ipynb"]],t:'Solar irradiance forecasting for Manila',m:'MEADMAT term paper · solo',tags:['Data'],sk:['Python','Machine learning','Deep learning'],role:'Built and validated the model',key:['R² = 0.852','5-fold CV'],
+ img:[['solar_pred','Actual vs predicted daily solar irradiance, Manila 2020 to 2024'],['solar_loss','Training and validation loss']],
+ s:[['Method',['Hybrid CNN, attention and LSTM deep learning model forecasting daily solar irradiance.','Trained on 1,658 days of NASA POWER weather data for Manila (2020 to 2024).']],
+ ['Result',['5-fold cross-validation: R² = 0.852 and MAPE = 9.2%, with no overfitting.']]],
+ side:[['0.852','R² in 5-fold CV'],['9.2%','mean absolute percentage error'],['1,658','days of data']]},
+{id:'weather',t:'Weather type classification',m:'LBYEC3A · team of 4',tags:['Data'],sk:['MATLAB','Machine learning','Data cleaning'],role:'Data cleaning and feature selection',key:['87.2%','test accuracy'],
+ img:[['wx_cm','Confusion matrix of the test set'],['wx_flow','Model pipeline']],
+ s:[['My part',['Picked 7 numerical weather features and removed rows with zero or missing values before training.']],
+ ['Result (team)',['k-NN model (k = 5) in MATLAB sorted 4 weather types at 87.2% test accuracy and 87.5% in 10-fold cross-validation.']]],
+ side:[['87.2%','test accuracy'],['87.5%','10-fold cross-validation'],['7','features selected']]},
+{id:'churn',src:[["Read the proof of concept (PDF)", "docs/telecom-churn-proof-of-concept.pdf"]],t:'Telecom churn model and retention plan',m:'GCI World 2026 final assignment · solo',tags:['Data'],sk:['Python','Machine learning','Data cleaning'],role:'Data cleaning, modeling and business proposal',key:['ROC AUC 0.698','5-fold CV'],img:[['churn_tenure','Churn more than doubles at month 11 (from my proposal deck)'],['churn_shap','What drives churn: phone age, falling usage and tenure (SHAP)'],['churn_target','The model finds leavers about 3× better than random picks'],['churn_model','Model build and validation']],
+ s:[['Data',['Cleaned 100,000 customer records and removed 2,763 duplicate rows.']],
+ ['Model',['LightGBM churn model: ROC AUC 0.698 ± 0.003 in 5-fold cross-validation.']],
+ ['Finding and plan',['Churn jumps from 29% at month 9 to 65% at month 11.','Proposed a targeted retention pilot worth about +$38,000 net per 10,000 contacts in the base case.']]],
+ side:[['0.698','ROC AUC'],['100,000','customers analyzed'],['+$38K','net per 10,000 contacts (base case)']]},
+{id:'loan',t:'Loan default prediction',m:'GCI Global 2026 competition · November 2026',tags:['Data'],sk:['Python','Machine learning'],role:'Built the competition model',key:['0.766','ROC AUC'],img:[['loan_auc','My model against random guessing and a perfect ranking']],
+ s:[['What I did',['Built a LightGBM model in Python to predict credit default.','Scored 0.766 ROC AUC on the public leaderboard.']]],
+ side:[['0.766','public leaderboard ROC AUC']]},
+{id:'supersonic',src:[["Read the term paper (PDF)", "docs/supersonic-propulsion-review.pdf"]],t:'Supersonic propulsion review',m:'Fluid mechanics term paper · solo',tags:['Aerospace','Research'],sk:['Compressible flow','Technical writing'],role:'Research and writing',key:['22','sources reviewed'],img:[['supersonic_ranges','Summary chart I drew of where each engine works best']],
+ s:[['Scope',['Compared turbojets, ramjets and scramjets, focusing on shocks, inlets and nozzles.','Worked through normal and oblique shock relations behind inlet and nozzle design.']],
+ ['Findings',['Expanding nozzles pay off only near Mach 1.5 to 2.0.','Ramjet thrust peaks near Mach 3 to 5, so scramjets take over beyond Mach 5.']]],
+ side:[['22','sources'],['Mach 5','ramjet to scramjet handover']]},
+{id:'coldpid',src:[["Read the project report (PDF)", "docs/cold-storage-pid-controller.pdf"]],viz:'pid',t:'PID temperature control for a cold storage room',m:'CONTEME final project · solo · August 2026',tags:['Controls'],sk:['MATLAB','Control systems'],role:'Modeled the plant, then tuned and compared P, PI, PD and PID',key:['1.8%','overshoot with PI (limit 2%)'],
+ img:[['pid_cmp','Closed-loop step responses of the four controllers against the cold storage model'],['pid_resp','PID responses under conservative, optimal and aggressive tuning'],['pid_block','Control loop: controller, evaporator coil and room thermal mass']],
+ s:[['Problem',['Hold a cold storage room in a tight temperature band against wall, product, door and defrost loads.','Limits: overshoot of 2% or less, settling under 3,600 s and zero steady-state error.']],
+ ['Model',['Second-order overdamped plant in MATLAB: evaporator coil lag (τ = 60 s) in series with the room thermal mass (τ = 1,200 s), using ASHRAE design values.']],
+ ['Tuning',['P and PD left a steady-state error, because the plant has no integrator of its own.','Too much integral gain caused windup and 32.1% overshoot.']],
+ ['Result',['PI (Kp = 20, Ki = 0.012) met every limit in MATLAB: 1.8% overshoot, 821 s settling and zero steady-state error. Recommended for its robustness to sensor noise.','PID gave the fastest response, but its overshoot is very sensitive to Kd and it needs a derivative filter in practice. Try it in the simulator above.']]],
+ side:[['1.8%','PI overshoot (limit 2%)'],['821 s','PI settling time in MATLAB (limit 3,600 s)'],['0%','steady-state error with integral action']]}
+];
+const LEAD=['ANSYS Fluent','CFD','FEA','PLC programming','Python','Machine learning'];
+const GROUPS=[['Simulation and analysis',['ANSYS Fluent','CFD','Ansys Mechanical','CalculiX','FEA','Meshing','Compressible flow','Machine design']],
+['Design and manufacturing',['Onshape','Fusion 360','CAD','Engineering drawings','CNC/CAM','G-code','Lathe','Machine shop','Bench work']],
+['Controls and electronics',['PLC programming','Ladder logic','Control systems','Testing','Arduino','IoT']],
+['Data and software',['Python','MATLAB','Machine learning','Deep learning','Data cleaning','Programming']],
+['Communication',['Technical writing','Business plan']]];
+const ROLES=[
+['FIRA RoboWorld Cup 2023, Germany','Philippine Robotics Team member','Built and pitched SafeQuake; 2nd place, U19 Innovation and Business.',2023.45,2023.55,'2023',[['fira_stage','Represented the Philippines at the 28th FIRA RoboWorld Cup and Summit in Wolfenbüttel, Germany, with the national robotics team'],['fira_award','Won 2nd place in Innovation and Business (U19) for SafeQuake, where I led software, cloud and IT']]],
+['ASHRAE Philippines Chapter','Student Activities Committee Officer','Led the student program of the ASHRAE Region XIII regional conference, with delegations from 10 Asian countries; coordinate student branches at 10 universities.',2026.5,2027,'Jul 2026 to present',[['sac_sg','Hosted the Singapore student delegation as student program lead of the ASHRAE Region XIII Chapters Regional Conference'],['sac_crc_all','Led the student program of the Region XIII Chapters Regional Conference, bringing together delegations from 10 Asian countries'],['sac_maston','With ASHRAE President Sarah Maston and the student organizing team I led at the Chapters Regional Conference'],['sac_gala','Represented the DLSU student delegation at the ASHRAE Philippines Chapter Gala Night'],['sac_koppel','Organized an industry plant visit to Koppel’s manufacturing facility, hosted by Koppel VP Reynaldo C. Ocampo']]],
+['ASHRAE-DLSU Student Branch','President','Ran airCON, a 150+ attendee conference across 6 universities; built partnerships with Daikin, MIDEA, Fluor and Iwata; DLSU coordinator for Fluor\u2019s scholarship and the 2026 HVAC Training Program.',2025.67,2026.6,'Sep 2025 to Aug 2026',[["dl_conf_all", "Led airCON, the branch’s flagship HVAC conference, drawing 150+ attendees from 6 universities"], ["dl_midea_tokens", "Presented tokens of appreciation to Midea’s manager for East Asia at the Midea VRF event"], ["dl_workshop", "Trained alongside fellow student leaders at the ASHRAE Leadership Workshop"], ["dl_gala", "Represented the ASHRAE-DLSU Student Branch at the ASHRAE Philippines Chapter Gala Night 2025"], ["dl_vrfsoft", "Partnered with Midea on a hands-on workshop in their VRF selection software for our members"], ["dl_conf_org", "Led the organizing team of the ASHRAE Student Conference 2026, hosting senior ASHRAE leaders"], ["dl_fluor", "Served as DLSU coordinator and overall project head of the Fluor-DLSU HVAC Training Program"], ["dl_25th", "Led the ASHRAE-DLSU Student Branch through its 25th Anniversary Celebration"], ["dl_midea_forum", "Co-led, as project head, Midea’s VRF forum on sustainable campuses, attended by contractors, engineering offices and universities"], ["dl_ph_meeting", "Represented student members at the ASHRAE Philippines monthly meeting, setting plans for the society year with chapter officers"]]],
+['ASME-DLSU Student Section','Executive Vice-President','Set up attendance incentives with faculty; ran workshops and seminars; mentored junior officers.',2025.75,2026.8,'Oct 2025 to Oct 2026',[["asme_asmodium", "Helped lead ASMODIUM 2026, “The Groundwork for Global Sustainability”, as Executive Vice-President"], ["asme_makerlabs", "Organized a hands-on workshop for members in partnership with MakerLabs"], ["asme_cubesat", "Organized a technical seminar on drone and CubeSat development for members"]]],
+['ASME-DLSU Student Section','Vice-President for Research and Development','Organized ASMODIUM 2025 and wrote technical articles for the section.',2024.75,2025.8,'Oct 2024 to Oct 2025',[["rd_asmodium25", "Organized ASMODIUM 2025, “Surge Towards Sustainability”, as Vice-President for Research and Development"], ["rd_asmodium24", "Managed participants at ASMODIUM 2024 and coordinated with professors to track attendance for 4th-hour classes"], ["rd_drone", "Proposed and launched the section’s first drone workshop, “Unlocking New Heights”"], ["rd_article1", "Wrote “Embracing the Sun”, a technical article on DartSolar’s EV-compatible expandable solar roof rack"], ["rd_article2", "Wrote “Solar Breakthrough”, a technical article on producing hydrogen and potable water from seawater"]]],
+['PSME-DLSU Student Unit','Administrative Officer, then Fellows Officer','Ran registration and partner outreach for ENGenium, the unit\u2019s industry event.',2023.75,2026.6,'Oct 2023 to Aug 2026',[["psme_lockheed", "Engaged ENGenium 2025 partner Lockheed Martin, with Jordan Smith, through partner outreach"], ["psme_saab", "Welcomed premier partner Saab AB, with Jussi Helmatoja, as part of ENGenium 2025 partner outreach"]]]
+];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS=['All','Simulation','Design','Manufacturing','Controls','Aerospace','Robotics','Data'];
+let cat='All',skill=null;
+function renderChips(){$('chips').innerHTML=CATS.map(c=>`<button class="chip" type="button" data-c="${c}" aria-pressed="${!skill&&c===cat}">${c}</button>`).join('')}
+function renderGrid(){
+ const list=P.filter(p=>skill?p.sk.includes(skill):(cat==='All'||p.tags.includes(cat)));
+ $('status').innerHTML=skill?`Showing ${list.length} project${list.length>1?'s':''} that use${list.length>1?'':'s'} ${esc(skill)}. <button type="button" id="clr">Show all</button>`:`${list.length} project${list.length>1?'s':''}`;
+ $('grid').innerHTML=list.map(p=>`<button class="card" type="button" data-id="${p.id}">${p.img.length?`<div class="im"><img src="img/${p.img[0][0]}.jpg" alt="" loading="lazy">${p.model||p.proc?'<span class="b3">3D model</span>':''}${p.viz?'<span class="b3">Interactive</span>':''}${p.src&&!p.model&&!p.proc&&!p.viz?'<span class="b3">Paper</span>':''}</div>`:`<div class="ph"><span>${esc(p.key[0])}<small>${esc(p.key[1])}</small></span></div>`}<div class="bd"><h3>${esc(p.t)}</h3><div class="meta">${esc(p.m)}</div><div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div><div>${esc(p.role)}</div><div class="key"><em>${esc(p.key[0])}</em> ${esc(p.key[1])}</div></div></button>`).join('');
+}
+function renderSkills(){
+ $('skillGrid').innerHTML=GROUPS.map(([g,arr])=>`<div><h3>${g}</h3><ul>${arr.map(s=>{const n=P.filter(p=>p.sk.includes(s)).length;return `<li><button type="button" class="sk${LEAD.includes(s)?' lead':''}" data-s="${esc(s)}">${esc(s)}<small>${n}</small></button></li>`}).join('')}</ul></div>`).join('');
+}
+function renderTl(){
+ const a=2023,b=2027,pc=v=>((v-a)/(b-a)*100).toFixed(1);
+ const LOGO=[['logo_prt','Philippine Robotics Team'],['logo_ashrae_ph','ASHRAE Philippines Chapter'],['logo_ashrae_dlsu','ASHRAE De La Salle University Student Branch'],['logo_asme','ASME De La Salle University Student Section'],['logo_asme','ASME De La Salle University Student Section'],['logo_psme','PSME De La Salle University']];
+ $('tl').innerHTML=ROLES.map(([o,r,d,s,e,lab,ph],ri)=>{
+ return `<li><div class="when"><time>${lab}</time>${LOGO[ri]?`<img class="lg" src="img/${LOGO[ri][0]}.png" alt="${esc(LOGO[ri][1])} logo" width="84" height="84" loading="lazy">`:''}</div><div><h3>${esc(r)}</h3><div style="opacity:.75">${esc(o)}</div><p>${esc(d)}</p><div class="bar"><i style="left:${pc(s)}%;width:${Math.max(1.5,pc(e)-pc(s))}%"></i></div><div class="axis"><span>2023</span><span>2025</span><span>2027</span></div>${ph?`<div class="phs">${ph.map(([f,c],i)=>`<button type="button" class="ph" data-r="${ri}" data-i="${i}" aria-label="View photo: ${esc(c)}"><img src="img/${f}.jpg" alt="" loading="lazy"></button>`).join('')}</div>`:''}</div></li>`}).join('');
+}
+renderChips();renderGrid();renderSkills();renderTl();
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;skill=null;renderChips();renderGrid()});
+$('status').addEventListener('click',e=>{if(e.target.id==='clr'){skill=null;cat='All';renderChips();renderGrid()}});
+$('skillGrid').addEventListener('click',e=>{const b=e.target.closest('.sk');if(!b)return;skill=b.dataset.s;renderChips();renderGrid();$('work').scrollIntoView()});
+// dialog
+const dlg=$('dlg');let cur=0,imgs=[];
+function open(id){const p=P.find(x=>x.id===id);if(!p)return;
+ $('dT').textContent=p.t;$('dM').textContent=p.m+' · My role: '+p.role;
+ imgs=p.img;cur=0;$('gal').hidden=!imgs.length;$('pv').hidden=$('nx').hidden=imgs.length<2;
+ $('track').innerHTML=imgs.map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${esc(c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('');
+ $('dBody').innerHTML=p.s.map(([h,l])=>`<h4>${esc(h)}</h4><ul>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`).join('');
+ $('dSide').innerHTML=p.side.map(([v,l])=>`<b>${esc(v)}</b><span>${esc(l)}</span>`).join('')+(p.src?`<div class="src">${p.src.map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('')}</div>`:'')+`<div class="tags" style="margin-top:6px">${p.sk.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`;
+ dlg.showModal();$('track').scrollLeft=0;vizOpen(p);v3open(p);dlg.dispatchEvent(new Event('opened'));
+}
+function go(d){if(!imgs.length)return;cur=(cur+d+imgs.length)%imgs.length;const t=$('track');t.scrollTo({left:t.clientWidth*cur,behavior:'smooth'})}
+$('grid').addEventListener('click',e=>{const c=e.target.closest('.card');if(c)open(c.dataset.id)});
+$('dX').addEventListener('click',()=>dlg.close());
+dlg.addEventListener('close',()=>{v3stop();vizStop()});
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('pv').addEventListener('click',()=>go(-1));$('nx').addEventListener('click',()=>go(1));
+$('track').addEventListener('scroll',()=>{const t=$('track');cur=Math.round(t.scrollLeft/Math.max(1,t.clientWidth))},{passive:true});
+dlg.addEventListener('keydown',e=>{if(e.target.closest('#viz,#v3')||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName))return;if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)});
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText($(b.dataset.copy).textContent);b.textContent='Copied'}catch{b.textContent='Select and copy'}setTimeout(()=>b.textContent='Copy',1800)}));
+
+function buildS3(THREE){
+ // Shaft S3 from the MADESN2 final design, mm. Built along +Y, then laid along X.
+ const A=new THREE.Group(),ov=new THREE.Group();A.userData.overlay=ov;
+ const steel=new THREE.MeshStandardMaterial({color:0xb9c0c6,metalness:.75,roughness:.32});
+ const ghost=c=>new THREE.MeshStandardMaterial({color:c,transparent:true,opacity:.22,depthWrite:false,roughness:.5,metalness:.1,side:THREE.DoubleSide});
+ const r0=20,x0=-15,x1=1275;
+ const lathe=(pts,mat,seg=72)=>new THREE.Mesh(new THREE.LatheGeometry(pts.map(([r,y])=>new THREE.Vector2(r,y)),seg),mat);
+ const plain=(a,b,ca=0,cb=0)=>{const p=[[0,a],[r0-ca,a],[r0,a+ca],[r0,b-cb],[r0-cb,b],[0,b]];A.add(lathe(p,steel))};
+ // keyseat section: circle with a 12 x 5 mm slot, extruded
+ const keyseat=(a,b)=>{const s=new THREE.Shape(),hw=6,d=5,top=Math.sqrt(r0*r0-hw*hw),th=Math.asin(hw/r0);
+  s.moveTo(hw,top);s.absarc(0,0,r0,Math.PI/2-th,-3*Math.PI/2+th,true);s.lineTo(-hw,top);s.lineTo(-hw,r0-d);s.lineTo(hw,r0-d);s.lineTo(hw,top);
+  const g=new THREE.ExtrudeGeometry(s,{depth:b-a,bevelEnabled:false,curveSegments:40});g.rotateX(-Math.PI/2);g.translate(0,a,0);
+  const m=new THREE.Mesh(g,steel);A.add(m)};
+ // collar 47 x 10 mm with r0.8 fillets on both faces
+ const collar=(a,b)=>{const R=23.5,f=.8,p=[[0,a-f]];for(let i=0;i<=6;i++){const t=i/6*Math.PI/2;p.push([r0+f-f*Math.cos(t),a-f+f*Math.sin(t)])}
+  p.push([R,a],[R,b]);for(let i=0;i<=6;i++){const t=i/6*Math.PI/2;p.push([r0+f-f*Math.sin(t),b+f-f*Math.cos(t)])}p.push([0,b+f]);A.add(lathe(p,steel))};
+ plain(x0,177.5,1);keyseat(177.5,222.5);plain(222.5,931-.8);collar(931,941);plain(941+.8,1227.5);keyseat(1227.5,1272.5);plain(1272.5,x1,0,1);
+ // critical section marker at the bearing D side of the collar
+ const crit=new THREE.Mesh(new THREE.TorusGeometry(r0+.6,.9,10,64),new THREE.MeshStandardMaterial({color:0xd8322a,emissive:0x7a0f0a}));crit.rotation.x=Math.PI/2;crit.position.y=941.4;A.add(crit);
+ // bearings C (x=0) and D (x=950): 02-series 40 mm bore, 80 mm OD, 18 mm wide
+ const bearing=(y,c)=>{const g=new THREE.Group(),w=9;g.add(lathe([[20.2,y-w],[27,y-w],[27,y+w],[20.2,y+w],[20.2,y-w]],ghost(c)));g.add(lathe([[33,y-w],[40,y-w],[40,y+w],[33,y+w],[33,y-w]],ghost(c)));
+  g.add(lathe([[27,y-w*.7],[33,y-w*.7],[33,y+w*.7],[27,y+w*.7],[27,y-w*.7]],ghost(0x8a949c)));ov.add(g)};
+ bearing(0,0x2f6fd6);bearing(950,0x2f6fd6);
+ // gear G3: 64 teeth, module 5, 320 mm pitch, 47.12 mm face, at x=200
+ {const z=64,m=5,ro=(z+2)*m/2,rr=(z-2.5)*m/2,s=new THREE.Shape();
+  for(let i=0;i<z;i++){const a=i/z*Math.PI*2,da=Math.PI*2/z,P=(r,t)=>[r*Math.cos(t),r*Math.sin(t)];
+   const pts=[P(rr,a),P(rr,a+da*.18),P(ro,a+da*.34),P(ro,a+da*.56),P(rr,a+da*.72)];pts.forEach(([x,y],k)=>i===0&&k===0?s.moveTo(x,y):s.lineTo(x,y))}
+  s.closePath();const h=new THREE.Path();h.absarc(0,0,20.2,0,Math.PI*2,true);s.holes.push(h);
+  const g=new THREE.ExtrudeGeometry(s,{depth:47.12,bevelEnabled:false,curveSegments:24});g.rotateX(-Math.PI/2);g.translate(0,200-23.56,0);ov.add(new THREE.Mesh(g,ghost(0xe0a21b)));
+  ov.add(lathe([[20.2,175],[40,175],[40,225],[20.2,225],[20.2,175]],ghost(0xe0a21b)))}
+ // sheave III: 19.8 in (503 mm) pitch, two B-section grooves, 50 mm hub, at x=1250
+ {const y=1250,R=251.5,hw=25,p=[[20.2,y-hw],[45,y-hw],[45,y-6],[215,y-6],[215,y-hw],[R,y-hw],[R,y-hw+3],[R-14,y-hw+8],[R,y-hw+20],[R,y+hw-20],[R-14,y+hw-8],[R,y+hw-3],[R,y+hw],[215,y+hw],[215,y+6],[45,y+6],[45,y+hw],[20.2,y+hw],[20.2,y-hw]];
+  ov.add(lathe(p,ghost(0x3aa16a),96))}
+ A.add(ov);
+ // labels
+ const label=(txt,y,h,col)=>{const c=document.createElement('canvas'),g=c.getContext('2d');g.font='600 40px Barlow, Arial, sans-serif';const w=Math.ceil(g.measureText(txt).width)+28;c.width=w;c.height=60;
+  g.fillStyle='rgba(255,255,255,.92)';g.fillRect(0,0,w,60);g.fillStyle=col;g.fillRect(0,0,6,60);g.fillStyle='#14191d';g.font='600 40px Barlow, Arial, sans-serif';g.textBaseline='middle';g.fillText(txt,16,32);
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));sp.scale.set(w*.62,37,1);sp.position.set(0,y,h);sp.renderOrder=10;if(y<100)sp.center.set(0.04,0.5);if(y>1200)sp.center.set(0.96,0.5);return sp};
+ const L=new THREE.Group();L.userData.labels=true;
+ [['Bearing C · 40 mm angular contact',40,95,'#2f6fd6'],['Gear G3 · 64T, m5, keyed',200,215,'#e0a21b'],['Collar Ø47 × 10 · critical r0.8 fillet',936,140,'#d8322a'],['Bearing D · 40 mm cylindrical roller',950,-95,'#2f6fd6'],['Sheave III · Ø503 mm, keyed',1250,290,'#3aa16a'],['Shaft S3 · Ø40 × 1290 mm, AISI 1045',470,-150,'#8a949c']].forEach(a=>L.add(label(...a)));
+ L.children.forEach(s=>{s.position.x=s.position.z;s.position.z=0});
+ A.add(L);
+ A.rotation.z=-Math.PI/2;
+ return A;
+}
+
+function buildSafeQuake(THREE){
+ const G=new THREE.Group();
+ const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.55,metalness:.05},o));
+ const black=M(0x1b1d20,{roughness:.7}),plate=M(0x15171a,{roughness:.5,metalness:.3}),white=M(0xf2f2ee,{roughness:.4}),gold=M(0xc9a23a,{metalness:.8,roughness:.3}),steel=M(0x9aa1a6,{metalness:.8,roughness:.35});
+ const W=1,H=.72,D=.86;
+ // body: rounded front profile extruded back
+ const rr=(w,h,r)=>{const s=new THREE.Shape(),x=-w/2,y=-h/2;s.moveTo(x+r,y);s.lineTo(x+w-r,y);s.quadraticCurveTo(x+w,y,x+w,y+r);s.lineTo(x+w,y+h-r);s.quadraticCurveTo(x+w,y+h,x+w-r,y+h);s.lineTo(x+r,y+h);s.quadraticCurveTo(x,y+h,x,y+h-r);s.lineTo(x,y+r);s.quadraticCurveTo(x,y,x+r,y);return s};
+ const bg=new THREE.ExtrudeGeometry(rr(W,H,.09),{depth:D-.04,bevelEnabled:true,bevelThickness:.02,bevelSize:.02,bevelSegments:4,curveSegments:10});
+ bg.translate(0,0,-(D-.04)/2);const body=new THREE.Mesh(bg,black);body.position.y=H/2+.03;G.add(body);
+ // base plate with screws
+ const pl=new THREE.Mesh(new THREE.BoxGeometry(1.6,.02,1.3),plate);pl.position.set(.08,.01,.12);G.add(pl);
+ [[-.62,.7],[.86,.7],[-.62,-.46],[.86,-.46]].forEach(([x,z])=>{const s=new THREE.Mesh(new THREE.CylinderGeometry(.025,.025,.012,16),steel);s.position.set(x,.026,z);G.add(s)});
+ // side door on +x with hinges and wire handle
+ const door=new THREE.Mesh(new THREE.ExtrudeGeometry(rr(D-.08,H-.06,.07),{depth:.012,bevelEnabled:false,curveSegments:8}),M(0x222428,{roughness:.6}));
+ door.rotation.y=Math.PI/2;door.position.set(W/2+.021,H/2+.03,0);G.add(door);
+ for(const y of [.2,.38,.56]){const h=new THREE.Mesh(new THREE.CylinderGeometry(.018,.018,.11,14),M(0x2d2f33,{metalness:.5,roughness:.4}));h.position.set(W/2+.03,y+.03,D/2-.02);G.add(h)}
+ const hp=new THREE.CurvePath();const pts=[[0,.27,-.05],[.13,.27,-.05],[.13,.47,-.05],[0,.47,-.05]].map(([x,y,z])=>new THREE.Vector3(W/2+.03+x,y,z+ -0.12));
+ for(let i=0;i<3;i++)hp.add(new THREE.LineCurve3(pts[i],pts[i+1]));
+ G.add(new THREE.Mesh(new THREE.TubeGeometry(hp,40,.012,8,false),M(0x111214,{metalness:.6,roughness:.4})));
+ // front logo decal
+ const lc=document.createElement('canvas');lc.width=1024;lc.height=640;const g=lc.getContext('2d');
+ g.fillStyle='#fff';g.font='900 230px "Arial Black",Arial,sans-serif';g.textBaseline='alphabetic';
+ g.fillText('S',60,290);g.fillText('FE',420,290);g.fillText('QUAKE',40,560);
+ g.strokeStyle='#2f55d4';g.lineWidth=34;g.lineJoin='round';g.beginPath();g.moveTo(240,90);g.lineTo(330,60);g.lineTo(405,100);g.lineTo(395,200);g.lineTo(320,285);g.lineTo(255,205);g.closePath();g.stroke();
+ const lt=new THREE.CanvasTexture(lc);lt.anisotropy=4;
+ const logo=new THREE.Mesh(new THREE.PlaneGeometry(.62,.39),new THREE.MeshStandardMaterial({map:lt,transparent:true,roughness:.5}));logo.position.set(-.08,H/2+.02,D/2+.002);G.add(logo);
+ // top: white button rail, blue and red buttons
+ const top=H+.05;
+ const rail=new THREE.Mesh(new THREE.CapsuleGeometry?new THREE.CapsuleGeometry(.035,.62,6,12):new THREE.CylinderGeometry(.035,.035,.62,12),white);rail.rotation.z=Math.PI/2;rail.position.set(.02,top+.02,.2);G.add(rail);
+ const btn=(x,col)=>{const b=new THREE.Group();const base=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,.03,24),M(col,{roughness:.35}));const cap=new THREE.Mesh(new THREE.CylinderGeometry(.04,.045,.05,24),M(col,{roughness:.3}));cap.position.y=.035;b.add(base,cap);b.position.set(x,top+.045,.2);G.add(b)};
+ btn(-.02,0x2a62d8);btn(.3,0xd82a2a);
+ // LCD module above (behind) the buttons
+ const pcb=new THREE.Mesh(new THREE.BoxGeometry(.58,.02,.26),M(0x1f5130,{roughness:.6}));pcb.position.set(.02,top+.01,-.16);G.add(pcb);
+ const bez=new THREE.Mesh(new THREE.BoxGeometry(.5,.025,.17),black);bez.position.set(.02,top+.025,-.16);G.add(bez);
+ const sc=document.createElement('canvas');sc.width=512;sc.height=140;const s=sc.getContext('2d');s.fillStyle='#1d4fd6';s.fillRect(0,0,512,140);s.fillStyle='#e8f0ff';s.font='bold 46px monospace';s.fillText('SAFEQUAKE',24,58);s.fillText('STATUS: READY',24,118);
+ const st=new THREE.CanvasTexture(sc);const scr=new THREE.Mesh(new THREE.PlaneGeometry(.44,.13),new THREE.MeshStandardMaterial({map:st,emissive:0xffffff,emissiveMap:st,emissiveIntensity:.55,roughness:.2}));scr.rotation.x=-Math.PI/2;scr.position.set(.02,top+.039,-.16);G.add(scr);
+ // antenna at back-left
+ const sma=new THREE.Mesh(new THREE.CylinderGeometry(.022,.022,.06,16),gold);sma.position.set(-.53,H-.06,-.3);G.add(sma);
+ const ant=new THREE.Mesh(new THREE.CylinderGeometry(.022,.032,.46,16),black);ant.position.set(-.535,H+.2,-.3);ant.rotation.z=.06;G.add(ant);
+ const tip=new THREE.Mesh(new THREE.SphereGeometry(.022,16,10),black);tip.position.set(-.55,H+.43,-.3);G.add(tip);
+ // power cable from the back looping on the plate
+ const cab=new THREE.CatmullRomCurve3([[-.45,.12,-.43],[-.62,.05,-.45],[-.7,.03,-.2],[-.66,.03,.15],[-.72,.03,.45]].map(a=>new THREE.Vector3(...a)));
+ G.add(new THREE.Mesh(new THREE.TubeGeometry(cab,60,.018,8,false),M(0x0e0f11,{roughness:.6})));
+ return G;
+}
+
+// interactive logic visualizers for the PLC projects
+// each simulator instance keeps its own timers and a prefix for its element ids
+function stopViz(I){clearInterval(I.timer);cancelAnimationFrame(I.raf);clearTimeout(I.later);I.timer=I.raf=I.later=0}
+function scopeIds(box,I){box.querySelectorAll('[id]').forEach(e=>{e.dataset.k=e.id;e.id=I.p+e.id});box.querySelectorAll('label[for]').forEach(l=>l.htmlFor=I.p+l.htmlFor);box.querySelectorAll('[clip-path],[mask],[fill^="url("]').forEach(e=>{for(const a of ['clip-path','mask','fill']){const v=e.getAttribute(a);if(v&&v.includes('url(#'))e.setAttribute(a,v.replace(/url\(#([^)]+)\)/g,'url(#'+I.p+'$1)'))}})}
+const VIZ={fbw:fbwViz,cryo:cryoViz,pid:pidViz};
+function mountViz(box,kind,I){stopViz(I);box.innerHTML='';VIZ[kind](box,I)}
+const DV={p:'d-',timer:0,raf:0,later:0,paused:false};
+function vizStop(){stopViz(DV)}
+function vizOpen(p){const box=$('viz');vizStop();box.hidden=!p.viz;if(!p.viz){box.innerHTML='';return}
+ mountViz(box,p.viz,DV)}
+const sw=(id,label,on)=>`<button type="button" class="sw" id="${id}" aria-pressed="${on}">${label}</button>`;
+const lamp=(id,label)=>`<div class="lamp" id="${id}"><i></i><span>${label}</span></div>`;
+
+function fbwViz(box,I){
+ const $=k=>box.querySelector('[data-k="'+k+'"]');
+ box.innerHTML=`<div class="vz">
+ <div class="vzc">
+  <h4>Inputs</h4>
+  <div class="row2">${sw('f1','I1 Engage',true)}${sw('f2','I2 DIRECT law',false)}</div>
+  <div class="joyw">
+   <div class="joy" id="fjoy" tabindex="0" role="group" aria-label="Control stick. Drag, or use the arrow keys: pull down (toward you) raises I7 for pitch up, push up lowers it for pitch down, like a cockpit stick; left and right set roll (I8). Home centers it.">
+    <div class="jfz"></div><div class="jdb"></div>
+    <span class="jl jt">Push: pitch down</span><span class="jl jb">Pull: pitch up</span><span class="jl jlf">Roll left</span><span class="jl jrt">Roll right</span>
+    <div class="jknob" id="fknob"></div>
+   </div>
+   <div class="jread"><span>I7 pitch <output id="f7v"></output></span><span>I8 roll <output id="f8v"></output></span>${sw('fspr','Spring return',true)}<small>Dashed box: 4–6 V deadband. Shaded edge: outside 0.5–9.5 V, a sensor fault.</small></div>
+  </div>
+  <div class="row2">${sw('f3','I3 pitch-up limit',false)}${sw('f4','I4 pitch-down limit',false)}</div>
+  <div class="row2">${sw('f5','I5 left-bank limit',false)}${sw('f6','I6 right-bank limit',false)}</div>
+  <h4>Test cases from my report</h4>
+  <div class="pre" id="fpre"></div>
+ </div>
+ <div class="vzc">
+  <svg viewBox="0 0 400 230" class="plane" aria-label="Aircraft top view with elevators and ailerons">
+   <rect x="0" y="0" width="400" height="230" fill="none"/>
+   <path d="M200 18 C210 18 214 40 214 70 L214 182 C214 196 206 206 200 210 C194 206 186 196 186 182 L186 70 C186 40 190 18 200 18Z" class="ac"/>
+   <path d="M186 92 L22 128 L22 146 L186 132Z M214 92 L378 128 L378 146 L214 132Z" class="ac"/>
+   <path d="M188 178 L130 196 L130 206 L188 200Z M212 178 L270 196 L270 206 L212 200Z" class="ac"/>
+   <path id="ailL" d="M40 140 L110 128 L110 136 L40 148Z" class="cs"/><path id="ailR" d="M360 140 L290 128 L290 136 L360 148Z" class="cs"/>
+   <path id="elev" d="M132 204 L186 198 L186 203 L132 209Z M268 204 L214 198 L214 203 L268 209Z" class="cs"/>
+   <text x="200" y="226" text-anchor="middle" class="lbl" id="fmode"></text>
+  </svg>
+  <div class="lamps">${lamp('q1','Q1 elevator up')}${lamp('q2','Q2 elevator down')}${lamp('q3','Q3 aileron left')}${lamp('q4','Q4 aileron right')}</div>
+  <div class="lamps">${lamp('m1','M01 engaged')}${lamp('m14','M14 sensors healthy')}${lamp('m15','M15 fault latched')}${lamp('m9','M09 pulse gate')}</div>
+  <canvas id="fscope" role="img" aria-label="Output timeline for the last 4 seconds"></canvas>
+  <p class="vzn" id="fnote"></p>
+ </div></div>`;scopeIds(box,I);
+ const S={I1:true,I2:false,I3:false,I4:false,I5:false,I6:false,I7:5,I8:5},T={t:0,conf:{},fault:0,lat:false,hist:[]};
+ const presets=[['Case 2: pitch up, NORMAL',{I1:true,I2:false,I7:8,I8:5,I3:false,I4:false,I5:false,I6:false}],
+  ['Case 4: roll left, then right',{I1:true,I2:false,I7:5,I8:2,I3:false,I4:false,I5:false,I6:false,then:{I8:8}}],
+  ['Case 5: pitch up, DIRECT',{I1:true,I2:true,I7:8,I8:5,I3:false,I4:false,I5:false,I6:false}],
+  ['Case 6: envelope blocks pitch up',{I1:true,I2:false,I7:8,I8:5,I3:true,I4:false,I5:false,I6:false}],
+  ['Case 7: recovery allowed at limit',{I1:true,I2:false,I7:2,I8:5,I3:true,I4:false,I5:false,I6:false}],
+  ['Case 9: stick sensor fault',{I1:true,I2:false,I7:0.2,I8:5,I3:false,I4:false,I5:false,I6:false}]];
+ $('fpre').innerHTML=presets.map((p,i)=>`<button type="button" class="pb" data-i="${i}">${p[0]}</button>`).join('');
+ const place=()=>{$('fknob').style.left=(11+S.I8*7.8)+'%';$('fknob').style.top=(11+S.I7*7.8)+'%';$('f7v').textContent=S.I7.toFixed(2)+' V';$('f8v').textContent=S.I8.toFixed(2)+' V'};
+ const sync=()=>{['1','2','3','4','5','6'].forEach(k=>$('f'+k).setAttribute('aria-pressed',S['I'+k]));place()};
+ $('fpre').addEventListener('click',e=>{const b=e.target.closest('.pb');if(!b)return;const p=presets[+b.dataset.i][1];if(I.later){clearTimeout(I.later);I.later=0}Object.assign(S,p);delete S.then;T.lat=false;T.fault=0;T.conf={};sync();if(p.then)I.later=setTimeout(()=>{I.later=0;Object.assign(S,p.then);sync()},2000)});
+ ['1','2','3','4','5','6'].forEach(k=>$('f'+k).addEventListener('click',e=>{S['I'+k]=!S['I'+k];if(k==='1'&&!S.I1){T.lat=false;T.fault=0}sync()}));
+ {const pad=$('fjoy'),kn=$('fknob');let spr=true,drag=false;
+ $('fspr').addEventListener('click',()=>{spr=!spr;$('fspr').setAttribute('aria-pressed',spr);if(spr&&!drag){S.I7=S.I8=5;place()}});
+ const at=e=>{const r=pad.getBoundingClientRect(),cl=v=>Math.round(Math.min(10,Math.max(0,v))*100)/100;S.I8=cl(((e.clientX-r.left)/r.width*100-11)/7.8);S.I7=cl(((e.clientY-r.top)/r.height*100-11)/7.8);place()};
+ pad.addEventListener('pointerdown',e=>{e.preventDefault();pad.focus({preventScroll:true});drag=true;pad.setPointerCapture(e.pointerId);pad.classList.add('drag');at(e)});
+ pad.addEventListener('pointermove',e=>{if(drag)at(e)});
+ const up=()=>{if(!drag)return;drag=false;pad.classList.remove('drag');if(spr){S.I7=S.I8=5;place()}};
+ pad.addEventListener('pointerup',up);pad.addEventListener('pointercancel',up);
+ pad.addEventListener('keydown',e=>{const st=e.shiftKey?0.1:0.5,cl=v=>Math.round(Math.min(10,Math.max(0,v))*100)/100;
+  if(e.key==='ArrowUp')S.I7=cl(S.I7-st);else if(e.key==='ArrowDown')S.I7=cl(S.I7+st);else if(e.key==='ArrowLeft')S.I8=cl(S.I8-st);else if(e.key==='ArrowRight')S.I8=cl(S.I8+st);else if(e.key==='Home'){S.I7=S.I8=5}else return;
+  e.preventDefault();place()})}
+ const cv=$('fscope'),cx=cv.getContext('2d');
+ const dt=0.05;
+ const tick=()=>{T.t+=dt;
+  const ok=v=>v>=0.5&&v<=9.5,both=(S.I3&&S.I4)||(S.I5&&S.I6),healthy=ok(S.I7)&&ok(S.I8)&&!both;
+  if(!S.I1){T.lat=false;T.fault=0}
+  T.fault=healthy?0:T.fault+dt;if(T.fault>=0.5&&S.I1)T.lat=true;
+  const eng=S.I1&&!T.lat,normal=!S.I2,gate=normal?(T.t%0.6)<0.3:true;
+  const cmd={u:S.I7>6,d:S.I7<4,l:S.I8<4,r:S.I8>6};
+  for(const k in cmd){T.conf[k]=cmd[k]?(T.conf[k]||0)+dt:0}
+  const c=k=>T.conf[k]>=0.2;
+  const run=eng&&healthy;
+  let q1=run&&c('u')&&!(normal&&S.I3),q2=run&&c('d')&&!(normal&&S.I4),q3=run&&c('l')&&!(normal&&S.I5),q4=run&&c('r')&&!(normal&&S.I6);
+  q1=q1&&gate;q2=q2&&gate;q3=q3&&gate;q4=q4&&gate;
+  if(q1&&q2)q1=q2=false;if(q3&&q4)q3=q4=false;
+  const set=(id,on)=>$(id).classList.toggle('on',!!on);
+  set('q1',q1);set('q2',q2);set('q3',q3);set('q4',q4);set('m1',eng);set('m14',healthy);set('m15',T.lat);set('m9',S.I1&&(T.t%0.6)<0.3);
+  const el=q1?-1:q2?1:0,al=q3?1:q4?-1:0;
+  $('elev').style.transform=`translateY(${el*5}px)`;$('elev').classList.toggle('mv',!!el);
+  $('ailL').style.transform=`translateY(${-al*4}px)`;$('ailR').style.transform=`translateY(${al*4}px)`;$('ailL').classList.toggle('mv',!!al);$('ailR').classList.toggle('mv',!!al);
+  $('fmode').textContent=T.lat?'Fault latched: cycle I1 to reset':!S.I1?'Disengaged':(normal?'NORMAL law: pulsed, envelope protected':'DIRECT law: steady, no envelope');
+  let n='';if(!S.I1)n='Disengaged (I1 off): all outputs off.';else if(T.lat)n='Fault latched: outputs stay off until I1 is cycled.';else if(!healthy)n=both?'Both limit switches on: treated as a sensor fault.':'Stick signal outside 0.5–9.5 V: outputs cut this scan, fault latches after 0.5 s.';
+  else if(eng&&normal&&((cmd.u&&S.I3)||(cmd.d&&S.I4)||(cmd.l&&S.I5)||(cmd.r&&S.I6)))n='Envelope protection: command toward the limit is blocked; the recovery direction still works.';
+  else if(eng&&Object.values(cmd).some(x=>x))n='Stick outside the 4–6 V deadband: command confirmed after 0.2 s.';
+  else n='Stick inside the 4–6 V deadband: no command.';$('fnote').textContent=n;
+  T.hist.push([q1,q2,q3,q4]);if(T.hist.length>80)T.hist.shift();
+  const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(cv.width!==Math.round(w*d)){cv.width=w*d;cv.height=h*d}cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,w,h);
+  const st=getComputedStyle(cv),ink=st.color,lab=['Q1','Q2','Q3','Q4'],cols=['#d8322a','#1f5fd0','#d8322a','#1f5fd0'];
+  cx.font='12px Barlow, sans-serif';
+  for(let r=0;r<4;r++){const y0=8+r*((h-16)/4),hh=(h-16)/4-6;cx.fillStyle=ink;cx.fillText(lab[r],0,y0+hh-2);cx.strokeStyle=cols[r];cx.lineWidth=2;cx.beginPath();
+   T.hist.forEach((s,i)=>{const x=26+i/79*(w-30),y=s[r]?y0:y0+hh;i?cx.lineTo(x,y):cx.moveTo(x,y)});cx.stroke()}
+ };tick();I.timer=setInterval(()=>{if(!I.paused)tick()},50);
+ sync();
+}
+
+function cryoViz(box,I){
+ const $=k=>box.querySelector('[data-k="'+k+'"]');
+ box.innerHTML=`<div class="vz">
+ <div class="vzc">
+  <h4>Field inputs</h4>
+  <div class="row2">${sw('c4','I04 Umbilical connected',false)}${sw('c8','I08 Line chilled',false)}</div>
+  <div class="row2">${sw('c1','I01 Start',false)}${sw('c2','I02 Stop',false)}</div>
+  <div class="row2">${sw('c3','I03 Safety trip',false)}${sw('c7','I07 High boil-off pressure',false)}</div>
+  <div class="row2">${sw('cauto','Level switches follow tank',true)}<button type="button" class="pb" id="creset">Empty the tank</button></div>
+  <div class="row2">${sw('c5','I05 85% level switch',false)}${sw('c6','I06 100% level switch',false)}</div>
+  <p class="vzn cnote" id="cnote"></p>
+ </div>
+ <div class="vzc">
+   <h4>Process diagram (live)</h4>
+  <svg viewBox="0 0 420 262" class="pid" aria-label="Process diagram of the propellant loading system">
+    <circle cx="52" cy="22" r="13" class="al" id="alarm"/><text x="52" y="52" text-anchor="middle" class="lbl">Q06 alarm</text>
+    <rect x="128" y="8" width="42" height="28" rx="6" class="eq" id="comp"/><text x="149" y="52" text-anchor="middle" class="lbl">Q05 recovery</text>
+    <path d="M170 22 H236" class="ln" id="l5"/>
+    <path d="M236 12 l14 10 l-14 10Z M264 12 l-14 10 l14 10Z" class="vl" id="vv"/><text x="250" y="52" text-anchor="middle" class="lbl">Q04 vent</text>
+    <path d="M264 22 H332 V62" class="ln" id="l4"/>
+    <rect x="16" y="90" width="70" height="120" rx="14" class="tk"/><text x="51" y="228" text-anchor="middle" class="lbl">Storage</text>
+    <path d="M86 170 H130" class="ln" id="l1"/><circle cx="148" cy="170" r="18" class="eq" id="pump"/><path d="M140 162 L160 170 L140 178Z" class="eqi"/><text x="148" y="228" text-anchor="middle" class="lbl">Q01 pump</text>
+    <path d="M166 170 H200 M200 140 V200 M200 140 H222 M200 200 H222" class="ln" id="l2"/>
+    <path d="M222 130 l14 10 l-14 10Z M250 130 l-14 10 l14 10Z" class="vl" id="vf"/><text x="236" y="120" text-anchor="middle" class="lbl">Q02 fast</text>
+    <path d="M222 190 l14 10 l-14 10Z M250 190 l-14 10 l14 10Z" class="vl" id="vs"/><text x="236" y="228" text-anchor="middle" class="lbl">Q03 slow</text>
+    <path d="M250 140 H270 M250 200 H270 M270 140 V200 M270 170 H300" class="ln" id="l3"/>
+    <rect x="300" y="62" width="64" height="170" rx="22" class="tk"/><clipPath id="clipT"><rect x="300" y="62" width="64" height="170" rx="22"/></clipPath>
+    <rect x="300" y="232" width="64" height="0" class="lq" id="lvl" clip-path="url(#clipT)"/>
+    <path d="M300 62.5 H374 M300 87.5 H374" class="mk"/><text x="380" y="66" class="lbl">100%</text><text x="380" y="91" class="lbl">85%</text>
+    <text x="332" y="252" text-anchor="middle" class="lbl">Rocket tank</text><text x="332" y="155" text-anchor="middle" class="big" id="lvlt">0%</text>
+   </svg>
+ </div>
+ <div class="vzfull">
+  <h4>Ladder rungs (live)</h4>
+  <ol class="rungs r2" id="crungs"></ol>
+ </div></div>`;scopeIds(box,I);
+ const S={I01:false,I02:false,I03:false,I04:false,I05:false,I06:false,I07:false,I08:false,auto:true},st={lvl:0};
+ const map={c1:'I01',c2:'I02',c3:'I03',c4:'I04',c5:'I05',c6:'I06',c7:'I07',c8:'I08',cauto:'auto'};
+ const sync=()=>{for(const k in map)$(k).setAttribute('aria-pressed',S[map[k]]);$('c5').disabled=$('c6').disabled=S.auto};
+ for(const k in map)$(k).addEventListener('click',()=>{if((k==='c5'||k==='c6')&&S.auto)return;S[map[k]]=!S[map[k]];sync()});
+ $('creset').addEventListener('click',()=>{st.lvl=0});
+ const tick=()=>{
+  if(S.auto){S.I05=st.lvl>=85;S.I06=st.lvl>=100;sync()}
+  const M01=!S.I03&&S.I04,M02=S.I01&&!S.I02&&M01,Q01=M02&&S.I08&&!S.I06,Q02=Q01&&!S.I05,Q03=Q01&&S.I05,Q04=M02||S.I07,Q05=Q04&&S.I07&&M01,Q06=!M01||S.I07;
+  if(Q02)st.lvl+=0.9;if(Q03)st.lvl+=0.25;st.lvl=Math.min(100,st.lvl);
+  const on=(id,v)=>$(id).classList.toggle('on',!!v);
+  on('pump',Q01);on('vf',Q02);on('vs',Q03);on('vv',Q04);on('comp',Q05);on('alarm',Q06);on('l1',Q01);on('l2',Q01);on('l3',Q02||Q03);on('l4',Q04);on('l5',Q05);
+  const h=170*st.lvl/100;$('lvl').setAttribute('y',232-h);$('lvl').setAttribute('height',h);$('lvlt').textContent=Math.round(st.lvl)+'%';
+  const R=[['001','M01 Safe','Safety loop not tripped and umbilical connected',M01],['002','M02 System run','Start, not Stop, and Safe',M02],['003','Q01 Cryo pump','System run, line chilled, tank below 100%',Q01],['004','Q02 Fast fill','Pump running, tank below 85%',Q02],['005','Q03 Slow fill','Pump running, tank at 85% or more',Q03],['006–007','Q04 Vent valve','System run, or high boil-off pressure',Q04],['008','Q05 Recovery compressor','Vent open, high pressure and Safe',Q05],['009–010','Q06 Alarm','Safe lost, or high boil-off pressure',Q06]];
+  $('crungs').innerHTML=R.map(([n,o,c,v])=>`<li class="${v?'on':''}"><b>${n}</b> ${o}<span>${c}</span></li>`).join('');
+  let n;if(!S.I04)n='Connect the umbilical to make the system safe (M01). Until then the alarm stays on.';
+  else if(S.I03)n='Safety trip: M01 drops, so the pump, both fill valves and run stop in the same scan.';
+  else if(!S.I01)n='Safe. Turn on Start to begin the run; the vent opens with the run.';
+  else if(S.I02)n='Stop pressed: the run drops and nothing fills.';
+  else if(!S.I08)n='Running, but the line is still warm: the pump waits for chilldown (I08).';
+  else if(S.I06)n=st.lvl>=100?'Tank full: the 100% switch (I06) stops the pump.'+(S.I07?'':' Turn on high boil-off pressure to see recovery.'):'I06 is on: the PLC treats the tank as full and stops the pump.';
+  else if(st.lvl>=100)n='The tank is full but I06 is off, so the PLC keeps pumping. This is the overfill the level switch prevents.';
+  else if(S.I05)n='I05 is on: fast fill closes and slow fill tops off the tank.';
+  else n='Fast filling until the 85% switch (I05) turns on.';if(S.I07&&S.I04&&!S.I03)n+=' High boil-off pressure: vent open, recovery compressor on, alarm sounding.';
+  $('cnote').textContent=n;
+ };tick();I.timer=setInterval(()=>{if(!I.paused)tick()},100);
+ sync();
+}
+
+function pidSim(Kp,Ki,Kd,dist,T=6000,dt=0.5){ // dist: door open 3,000 to 3,600 s, adds heat load at the plant input
+ // plant from the report: G(s)=0.5/(72000 s^2 + 1260 s + 1); controller Kp + Ki/s + Kd s on the error, unity feedback
+ let y=0,v=0.5*Kd/72000,I=0;const out=[];const n=T/dt;
+ const f=(t,y,v,I)=>{const e=1-y,u=Kp*e+Ki*I-Kd*v+(dist&&t>=3000&&t<3600?-DOOR:0);return[v,(0.5*u-1260*v-y)/72000,e]};
+ for(let k=0;k<=n;k++){const t=k*dt;out.push(y);
+  const a=f(t,y,v,I),b=f(t+dt/2,y+a[0]*dt/2,v+a[1]*dt/2,I+a[2]*dt/2),c=f(t+dt/2,y+b[0]*dt/2,v+b[1]*dt/2,I+b[2]*dt/2),d=f(t+dt,y+c[0]*dt,v+c[1]*dt,I+c[2]*dt);
+  y+=dt/6*(a[0]+2*b[0]+2*c[0]+d[0]);v+=dt/6*(a[1]+2*b[1]+2*c[1]+d[1]);I+=dt/6*(a[2]+2*b[2]+2*c[2]+d[2])}
+ return{y:out,dt}}
+const DOOR=2;
+function pidMetrics(r){const ys=r.y,yf=ys[ys.length-1];
+ if(Math.abs(yf)<0.05)return{os:NaN,ts:Infinity,sse:Math.abs(1-yf)*100};
+ const pk=Math.max(...ys),os=Math.max(0,(pk-yf)/Math.abs(yf)*100);let last=-1;for(let i=0;i<ys.length;i++)if(Math.abs(ys[i]-yf)>0.02*Math.abs(yf))last=i;
+ const ts=(last+1)*r.dt;return{os:ts>=ys.length*r.dt-r.dt*2?NaN:os,ts:ts>=ys.length*r.dt-r.dt*2?Infinity:ts,sse:Math.abs(1-yf)*100}}
+function pidDip(r,base){let d=0,back=null;const i0=Math.round(3000/r.dt);for(let i=i0;i<r.y.length;i++){const e=base.y[i]-r.y[i];if(e>d)d=e}
+ for(let i=r.y.length-1;i>=i0;i--)if(Math.abs(r.y[i]-base.y[i])>0.02){back=i===r.y.length-1?null:(i+1)*r.dt-3000;break}
+ return{dip:d*100,back}}
+function pidViz(box,I){
+ const $=k=>box.querySelector('[data-k="'+k+'"]');
+ box.innerHTML=`<div class="vz pidv">
+ <div class="vzc">
+  <h4>Controller gains</h4>
+  <label for="pkp">Kp <output id="pkpv"></output><input type="range" id="pkp" min="0" max="100" step="1" value="20"></label>
+  <label for="pki">Ki <output id="pkiv"></output><input type="range" id="pki" min="0" max="0.1" step="0.001" value="0.012"></label>
+  <label for="pkd">Kd <output id="pkdv"></output><input type="range" id="pkd" min="0" max="1000" step="10" value="0"></label>
+  <div class="row2">${sw('pdist','10-minute door opening at 3,000 s',false)}${sw('pref','Show PI from my report',true)}<button type="button" class="sw" id="preplay">Replay response</button></div>
+  <h4>Tunings from my report</h4>
+  <div class="pre" id="ppre"></div>
+ </div>
+ <div class="vzc">
+  <svg id="pplot" class="plot" viewBox="0 0 520 300" preserveAspectRatio="none" aria-label="Closed-loop step response of room temperature drop"></svg>
+  <div class="mets" id="pmets" aria-live="polite"></div>
+  <p class="vzn">Simulated live from the plant in my report: G(s) = 0.5 / (72,000 s² + 1,260 s + 1), coil τ = 60 s and room τ = 1,200 s. Output is the normalized temperature drop toward the setpoint. Step metrics are for the initial pull-down; settling times can differ slightly from MATLAB's stepinfo.</p>
+ </div></div>`;scopeIds(box,I);
+ const P={kp:20,ki:0.012,kd:0,dist:false,ref:true};
+ const pre=[['P: Kp 20',[20,0,0]],['PI: Kp 20, Ki 0.012',[20,0.012,0]],['PD: Kp 50, Kd 1000',[50,0,1000]],['PID: Kp 35, Ki 0.02, Kd 400',[35,0.02,400]],['Aggressive PID: Kp 80, Ki 0.05, Kd 200',[80,0.05,200]]];
+ $('ppre').innerHTML=pre.map((p,i)=>`<button type="button" class="pb" data-i="${i}">${p[0]}</button>`).join('');
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const draw=(anim)=>{
+  if(I.raf){cancelAnimationFrame(I.raf);I.raf=0}
+  $('pkpv').textContent=P.kp;$('pkiv').textContent=P.ki.toFixed(3);$('pkdv').textContent=P.kd;
+  $('pdist').setAttribute('aria-pressed',P.dist);$('pref').setAttribute('aria-pressed',P.ref);
+  const base=pidSim(P.kp,P.ki,P.kd,false),r=P.dist?pidSim(P.kp,P.ki,P.kd,true):base,m=pidMetrics(base),ref=P.ref?pidSim(20,0.012,0,P.dist):null,dp=P.dist?pidDip(r,base):null;
+  const W=520,H=300,L=40,B=26,X=t=>L+t/6000*(W-L-8),Y=v=>H-B-v/1.4*(H-B-8);
+  const path=(arr,dt)=>arr.filter((_,i)=>i%8===0).map((v,i)=>`${i?'L':'M'}${X(i*8*dt).toFixed(1)} ${Y(Math.max(0,Math.min(1.4,v))).toFixed(1)}`).join('');
+  let g='';
+  for(const v of [0,.2,.4,.6,.8,1,1.2,1.4])g+=`<line x1="${L}" x2="${W-8}" y1="${Y(v)}" y2="${Y(v)}" class="gr"/><text x="${L-6}" y="${Y(v)+4}" class="ax" text-anchor="end">${v.toFixed(1)}</text>`;
+  for(const t of [0,1000,2000,3000,4000,5000,6000])g+=`<text x="${X(t)}" y="${H-8}" class="ax" text-anchor="${t===6000?'end':'middle'}">${t}</text>`;
+  g+=`<rect x="${L}" y="${Y(1.02)}" width="${W-8-L}" height="${Y(0.98)-Y(1.02)}" class="band"/><line x1="${L}" x2="${W-8}" y1="${Y(1)}" y2="${Y(1)}" class="sp"/><text x="${W-12}" y="${Y(1.02)-4}" class="ax" text-anchor="end">±2% band</text>`;
+  g+=`<line x1="${X(3600)}" x2="${X(3600)}" y1="8" y2="${H-B}" class="lim"/><text x="${X(3600)+4}" y="20" class="ax">3,600 s limit</text>`;
+  if(P.dist)g+=`<rect x="${X(3000)}" y="8" width="${X(3600)-X(3000)}" height="${H-B-8}" class="door"/><text x="${X(3300)}" y="${H-B-8}" class="ax" text-anchor="middle">door open</text>`;
+  if(ref)g+=`<path d="${path(ref.y,ref.dt)}" class="ref"/>`;
+  g+=`<path data-k="presp" class="resp"/><line data-k="pcur" class="cur" y1="8" y2="${H-B}"/><circle data-k="pdot" class="dot" r="5"/><text data-k="ptl" class="tl"></text>`;
+  $('pplot').innerHTML=g;
+  const pts=[];for(let i=0;i<r.y.length;i+=8)pts.push([X(i*r.dt),Y(Math.max(0,Math.min(1.4,r.y[i]))),i*r.dt,r.y[i]]);
+  const show=k=>{const q=pts[k];$('presp').setAttribute('d',pts.slice(0,k+1).map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(''));
+   $('pdot').setAttribute('cx',q[0]);$('pdot').setAttribute('cy',q[1]);$('pcur').setAttribute('x1',q[0]);$('pcur').setAttribute('x2',q[0]);
+   const tl=$('ptl'),right=q[0]>W-150;tl.setAttribute('x',q[0]+(right?-8:8));tl.setAttribute('y',Math.max(34,Math.min(H-B-8,q[1]-10)));tl.setAttribute('text-anchor',right?'end':'start');
+   tl.textContent=`t = ${Math.round(q[2]).toLocaleString()} s · ${q[3].toFixed(3)}`};
+  const chip=(ok,l,v)=>`<div class="met ${ok?'ok':'no'}"><b>${v}</b><span>${l} · ${ok?'meets limit':'fails limit'}</span></div>`;
+  const final=()=>{$('ptl').textContent='';$('pcur').style.opacity='0';$('pdot').setAttribute('r',0);$('pmets').innerHTML=chip(m.os<=2,'Overshoot (≤ 2%)',isFinite(m.os)?m.os.toFixed(1)+'%':'n/a')+chip(m.ts<3600,'Settling time (< 3,600 s)',isFinite(m.ts)&&m.ts<5999?Math.round(m.ts).toLocaleString('en-US')+' s':'not settled')+chip(m.sse<0.5,'Steady-state error (0%)',m.sse.toFixed(1)+'%')+(dp?`<div class="met"><b>${dp.dip.toFixed(1)}%</b><span>Largest dip during the door opening · ${dp.back==null?'not recovered by 6,000 s':'back within 2% of the undisturbed curve '+Math.round(dp.back).toLocaleString('en-US')+' s after the door opened'}</span></div>`:'')};
+  const N=pts.length-1;
+  if(!anim||still){show(N);final();return}
+  $('pmets').innerHTML='<div class="met run"><b>Running</b><span>Simulating 6,000 s of cooling in 3 s</span></div>';
+  const t0=performance.now(),D=3000;
+  const step=now=>{const f=Math.max(0,Math.min(1,(now-t0)/D)),k=Math.round(N*f);show(k);if(f<1)I.raf=requestAnimationFrame(step);else{I.raf=0;final()}};
+  I.raf=requestAnimationFrame(step);
+ };
+ $('ppre').addEventListener('click',e=>{const b=e.target.closest('.pb');if(!b)return;[P.kp,P.ki,P.kd]=pre[+b.dataset.i][1];$('pkp').value=P.kp;$('pki').value=P.ki;$('pkd').value=P.kd;draw(true)});
+ $('pkp').addEventListener('input',e=>{P.kp=+e.target.value;draw()});$('pki').addEventListener('input',e=>{P.ki=+e.target.value;draw()});$('pkd').addEventListener('input',e=>{P.kd=+e.target.value;draw()});
+ for(const id of ['pkp','pki','pkd'])$(id).addEventListener('change',()=>draw(true));
+ $('preplay').addEventListener('click',()=>draw(true));
+ $('pdist').addEventListener('click',()=>{P.dist=!P.dist;draw(true)});$('pref').addEventListener('click',()=>{P.ref=!P.ref;draw()});
+ draw(true);
+}
+
+// 3D viewer: three.js loaded on first use
+let T3=null,v3=null,v3tok=0;
+function loadScript(src){return new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>{s.remove();no(new Error(src))};document.head.appendChild(s)})}
+function three(){if(!T3)T3=(async()=>{await loadScript('lib/three.min.js');await loadScript('lib/GLTFLoader.js');await loadScript('lib/OrbitControls.js');await loadScript('lib/BufferGeometryUtils.js');return window.THREE})().catch(e=>{T3=null;throw e});return T3}
+const modelJs={};function loadModelJs(f){if(!modelJs[f])modelJs[f]=loadScript('models/'+f.replace('.glb','.js')).catch(e=>{delete modelJs[f];throw e});return modelJs[f]}
+function v3dispose(o){o.traverse(m=>{if(m.geometry)m.geometry.dispose();if(m.material)(Array.isArray(m.material)?m.material:[m.material]).forEach(x=>{if(x.map)x.map.dispose();x.dispose()})})}
+async function fetchBytes(url,onp){const r=await fetch(url);if(!r.ok)throw new Error(r.status);const tot=+r.headers.get('Content-Length')||0,rd=r.body.getReader(),ch=[];let got=0;for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;onp(got,tot)}const out=new Uint8Array(got);let o=0;for(const c of ch){out.set(c,o);o+=c.length}return out.buffer}
+function orbitKey(cam,ctl,k,THREE){const o=cam.position.clone().sub(ctl.target),s=new THREE.Spherical().setFromVector3(o),st=Math.PI/12;if(k==='ArrowLeft')s.theta-=st;if(k==='ArrowRight')s.theta+=st;if(k==='ArrowUp')s.phi=Math.max(0.1,s.phi-st);if(k==='ArrowDown')s.phi=Math.min(Math.PI-0.1,s.phi+st);cam.position.copy(ctl.target).add(new THREE.Vector3().setFromSpherical(s));ctl.update()}
+function fitHome(home,sz,aspect,vfovDeg){const t=Math.tan(vfovDeg*Math.PI/360)*aspect,need=0.5*Math.hypot(sz.x,sz.z)*1.35/t;if(home.length()<need)home.setLength(need);return home}
+function v3stop(){v3tok++;if(v3){v3.run=false}}
+async function v3open(p){const box=$('v3');box.hidden=!(p.model||p.proc);v3stop();if(box.hidden)return;const tok=v3tok;$('v3n').textContent=(p.note?p.note+'. ':'')+'Drag to rotate · scroll or pinch to zoom · right-drag to pan';const msg=$('v3m');msg.textContent='Loading 3D viewer…';
+ let THREE;try{THREE=await three()}catch(e){if(tok===v3tok)msg.textContent='The 3D viewer could not load. The drawings below show the same model.';return}
+ if(tok!==v3tok)return;
+ const cv=$('v3c');if(!v3){const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(2,devicePixelRatio||1));
+  const sc=new THREE.Scene();const cam=new THREE.PerspectiveCamera(35,1,0.01,1e5);const ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.autoRotate=!matchMedia('(prefers-reduced-motion: reduce)').matches;ctl.autoRotateSpeed=1.6;
+  sc.add(new THREE.HemisphereLight(0xffffff,0x8a9299,0.95));const d1=new THREE.DirectionalLight(0xffffff,0.9);d1.position.set(3,5,4);sc.add(d1);const d2=new THREE.DirectionalLight(0xffffff,0.35);d2.position.set(-4,2,-3);sc.add(d2);
+  v3={r,sc,cam,ctl,obj:null,run:false,home:null,cache:{}};
+  const ro3=new ResizeObserver(()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()});ro3.observe(cv);
+  $('v3spin').addEventListener('click',e=>{v3.ctl.autoRotate=!v3.ctl.autoRotate;e.currentTarget.setAttribute('aria-pressed',v3.ctl.autoRotate)});
+  $('v3wire').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);v3.obj&&v3.obj.traverse(o=>{if(o.isMesh)o.material.wireframe=on})});
+  $('v3ov').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);v3.obj&&v3.obj.traverse(o=>{if(o.userData.overlay)o.userData.overlay.visible=on})});
+  $('v3lab').addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);v3.obj&&v3.obj.traverse(o=>{if(o.userData.labels)o.visible=on})});
+  cv.addEventListener('keydown',e=>{if(!/^Arrow/.test(e.key))return;e.preventDefault();orbitKey(v3.cam,v3.ctl,e.key,THREE)});
+  $('v3reset').addEventListener('click',()=>{if(v3.home){v3.cam.position.copy(v3.home);v3.ctl.target.set(0,0,0);v3.ctl.update()}});
+ }
+ $('v3spin').setAttribute('aria-pressed',v3.ctl.autoRotate);$('v3wire').setAttribute('aria-pressed','false');$('v3ov').hidden=$('v3lab').hidden=p.proc!=='s3';$('v3ov').setAttribute('aria-pressed','true');$('v3lab').setAttribute('aria-pressed','true');
+ try{let obj;
+  if(p.proc){obj=p.proc==='s3'?buildS3(THREE):buildSafeQuake(THREE)}else{let gltf=v3.cache[p.model];if(!gltf){msg.textContent='Loading model…';await loadModelJs(p.model);if(tok!==v3tok)return;const s64=window.MODELS[p.model],bin=atob(s64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);gltf=await new Promise((ok,no)=>new THREE.GLTFLoader().parse(u8.buffer,'',ok,no));v3.cache[p.model]=gltf}
+  if(tok!==v3tok)return;
+  obj=gltf.scene.clone(true);
+  obj.traverse(o=>{if(o.isMesh){const hasC=!!o.geometry.attributes.color;o.material=new THREE.MeshStandardMaterial({color:hasC?0xffffff:(p.tint||0x9aa5ad),vertexColors:hasC,metalness:p.id==='hammer'?0.6:0.15,roughness:p.id==='hammer'?0.35:0.6,side:THREE.DoubleSide});try{o.geometry=THREE.BufferGeometryUtils.toCreasedNormals(o.geometry,Math.PI/6)}catch(e){o.geometry.computeVertexNormals()}}})}
+  if(p.up==='z')obj.rotation.x=-Math.PI/2;if(p.rot)obj.rotation.set(...p.rot);
+  const g=new THREE.Group();g.add(obj);g.updateMatrixWorld(true);const bb=new THREE.Box3().setFromObject(g),c=bb.getCenter(new THREE.Vector3()),sz=bb.getSize(new THREE.Vector3());obj.position.sub(c);
+  const R=sz.length()/2;v3.cam.near=R/100;v3.cam.far=R*100;v3.cam.updateProjectionMatrix();v3.home=p.home?new THREE.Vector3(...p.home.map(k=>k*R)):new THREE.Vector3(R*1.9,R*1.15,R*2.3);{const w=cv.clientWidth,h=cv.clientHeight;if(w&&h){v3.r.setSize(w,h,false);v3.cam.aspect=w/h;v3.cam.updateProjectionMatrix();fitHome(v3.home,sz,v3.cam.aspect,35)}}v3.cam.position.copy(v3.home);v3.ctl.target.set(0,0,0);v3.ctl.minDistance=R*0.4;v3.ctl.maxDistance=R*8;v3.ctl.update();
+  if(tok!==v3tok){v3dispose(g);return}
+  if(v3.obj){v3.sc.remove(v3.obj);v3dispose(v3.obj);v3.obj=null}
+  v3.sc.add(g);v3.obj=g;msg.textContent='';
+  v3.run=true;const loop=()=>{if(!v3.run||tok!==v3tok)return;v3.ctl.update();v3.r.render(v3.sc,v3.cam);requestAnimationFrame(loop)};loop();
+ }catch(e){if(tok===v3tok)msg.textContent='The model could not load. The drawings below show the same part.'}
+}
+{const hd=document.querySelector('header'),sp=()=>document.documentElement.style.scrollPaddingTop=(hd.offsetHeight+12)+'px';sp();new ResizeObserver(sp).observe(hd)}
+// timeline photo viewer
+{const pd=$('phd');let set=[],k=0;
+ const show=()=>{const[f,c]=set[k];$('phImg').src='img/'+f+'.jpg';$('phImg').alt=c;$('phCap').textContent=c;$('phN').textContent=set.length>1?(k+1)+' of '+set.length:'';$('phPv').hidden=$('phNx').hidden=set.length<2};
+ $('tl').addEventListener('click',e=>{const b=e.target.closest('.ph');if(!b)return;set=ROLES[+b.dataset.r][6];k=+b.dataset.i;show();pd.showModal();pd.dispatchEvent(new Event('opened'))});
+ $('phPv').addEventListener('click',()=>{k=(k-1+set.length)%set.length;show()});$('phNx').addEventListener('click',()=>{k=(k+1)%set.length;show()});
+ $('phX').addEventListener('click',()=>pd.close());pd.addEventListener('click',e=>{if(e.target===pd)pd.close()});
+ pd.addEventListener('keydown',e=>{if(set.length<2)return;if(e.key==='ArrowRight'){k=(k+1)%set.length;show()}if(e.key==='ArrowLeft'){k=(k-1+set.length)%set.length;show()}});
+ pd.addEventListener('close',()=>{const o=heroKick;o&&o()})}
+// leadership section background: crossfade through event photos while the section is on screen
+{const B=['fira_stage','sac_crc_all','dl_conf_all','asme_asmodium','dl_midea_forum','rd_asmodium24','sac_gala','dl_25th','psme_saab'],im=[...$('pbg').querySelectorAll('img')],still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let k=0,cur=0,timer=0,vis=false,started=false;
+ const show=()=>{const nx=im[1-cur],src='img/'+B[k%B.length]+'.jpg';const go=()=>{nx.classList.add('on');im[cur].classList.remove('on');cur=1-cur};if(nx.getAttribute('src')===src&&nx.complete)go();else{nx.onload=go;nx.src=src}k++};
+ const run=()=>{clearInterval(timer);timer=0;if(vis&&!dlg.open&&!$('phd').open&&!still)timer=setInterval(show,7000)};
+ new IntersectionObserver(es=>{vis=es[0].isIntersecting;if(vis&&!started){started=true;show()}run()},{rootMargin:'200px 0px'}).observe($('path'));
+ dlg.addEventListener('close',run);dlg.addEventListener('opened',run);$('phd').addEventListener('close',run);$('phd').addEventListener('opened',run)}
+// featured projects: live simulators and a shaft viewer on the homepage, paused when off screen or behind the dialog
+const FV={fbw:{p:'h1-',timer:0,raf:0,later:0,paused:true},cryo:{p:'h2-',timer:0,raf:0,later:0,paused:true}};
+mountViz($('fvfbw'),'fbw',FV.fbw);mountViz($('fvcryo'),'cryo',FV.cryo);
+const fvis={};let F3=null;
+function fUpd(){FV.fbw.paused=!fvis.fvfbw||dlg.open;FV.cryo.paused=!fvis.fvcryo||dlg.open;if(fvis.f3c&&!F3)f3init();f3run()}
+new IntersectionObserver(es=>{es.forEach(e=>{fvis[e.target.id]=e.isIntersecting});fUpd()},{rootMargin:'120px 0px'}).observe($('fvfbw'));
+new IntersectionObserver(es=>{es.forEach(e=>{fvis[e.target.id]=e.isIntersecting});fUpd()},{rootMargin:'120px 0px'}).observe($('fvcryo'));
+new IntersectionObserver(es=>{es.forEach(e=>{fvis[e.target.id]=e.isIntersecting});fUpd()},{rootMargin:'120px 0px'}).observe($('f3c'));
+dlg.addEventListener('close',fUpd);dlg.addEventListener('opened',fUpd);
+document.querySelectorAll('.fopen').forEach(b=>b.addEventListener('click',()=>open(b.dataset.id)));
+async function f3init(){F3={run:false,tok:0};const msg=$('f3m');msg.textContent='Loading 3D model…';
+ let THREE;try{THREE=await three()}catch(e){msg.textContent='The 3D model could not load. Scroll away and back to try again.';F3=null;return}
+ try{
+ const cv=$('f3c'),r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});r.setPixelRatio(Math.min(2,devicePixelRatio||1));
+ const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,0.01,1e5),ctl=new THREE.OrbitControls(cam,cv);ctl.enableDamping=true;ctl.enableZoom=false;
+ if(matchMedia('(any-pointer: coarse)').matches)cv.style.touchAction='pan-y'; // let the page scroll past it on phones
+ sc.add(new THREE.HemisphereLight(0xffffff,0x8a9299,0.95));const d1=new THREE.DirectionalLight(0xffffff,0.9);d1.position.set(3,5,4);sc.add(d1);const d2=new THREE.DirectionalLight(0xffffff,0.35);d2.position.set(-4,2,-3);sc.add(d2);
+ const obj=buildS3(THREE),g=new THREE.Group();g.add(obj);g.updateMatrixWorld(true);
+ const bb=new THREE.Box3().setFromObject(g),c=bb.getCenter(new THREE.Vector3()),R=bb.getSize(new THREE.Vector3()).length()/2;obj.position.sub(c);sc.add(g);
+ let home=null,moved=false;const sz=bb.getSize(new THREE.Vector3());
+ const fit=()=>{const w=cv.clientWidth,h=cv.clientHeight;if(!w||!h)return;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();home=fitHome(new THREE.Vector3(.25,.55,1.45).multiplyScalar(R),sz,cam.aspect,35);if(!moved&&F3&&F3.ready)reset()};
+ cam.near=R/100;cam.far=R*100;cam.updateProjectionMatrix();
+ const reset=()=>{if(!home)return;cam.position.copy(home);ctl.target.set(0,0,0);ctl.update()};fit();reset();new ResizeObserver(fit).observe(cv);ctl.addEventListener('start',()=>{moved=true});
+ ctl.minDistance=R*0.4;ctl.maxDistance=R*8;
+ const dolly=k=>{const v=cam.position.clone().sub(ctl.target),d=Math.min(R*8,Math.max(R*0.4,v.length()*k));cam.position.copy(ctl.target).add(v.setLength(d));ctl.update()};
+ const tog=(id,fn)=>$(id).addEventListener('click',e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);g.traverse(o=>fn(o,on))});
+ tog('f3ov',(o,on)=>{if(o.userData.overlay)o.userData.overlay.visible=on});tog('f3lab',(o,on)=>{if(o.userData.labels)o.visible=on});
+ if(matchMedia('(pointer: coarse)').matches)$('f3hint').textContent='Drag sideways to rotate · gears, sheave and bearings are see-through for reference';
+ cv.addEventListener('keydown',e=>{if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight'&&e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;e.preventDefault();moved=true;orbitKey(cam,ctl,e.key,THREE)});
+ $('f3in').addEventListener('click',()=>dolly(0.8));$('f3out').addEventListener('click',()=>dolly(1.25));$('f3reset').addEventListener('click',reset);
+ Object.assign(F3,{r,sc,cam,ctl,ready:true});msg.textContent='';document.querySelectorAll('.f3 .v3bar button').forEach(b=>b.disabled=false);f3run();
+ }catch(e){msg.textContent='The 3D model could not load. Open the full project for the drawings.'}
+}
+function f3run(){if(!F3||!F3.r)return;const want=!!fvis.f3c&&!dlg.open;if(want&&!F3.run){F3.run=true;const my=++F3.tok;const loop=()=>{if(!F3.run||my!==F3.tok)return;F3.ctl.update();F3.r.render(F3.sc,F3.cam);requestAnimationFrame(loop)};loop()}else if(!want)F3.run=false}
+// flow sketch
+const cv=$('flow'),ctx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,dpr=1,aoa=4,morph=0.03,CL=0,G=0,foil=[],parts=[];
+const S={x0:-0.55,x1:1.65};
+function camber(x){return x<0.75?0:-morph*((x-0.75)/0.25)**2}
+let PAN=null;
+// Hess-Smith panel method: constant source per panel + uniform vortex, Kutta condition at the trailing edge
+function panelSolve(nodes,aoaDeg){
+ const N=nodes.length-1,a=aoaDeg*Math.PI/180,Ux=Math.cos(a),Uy=Math.sin(a);
+ const P=[];for(let j=0;j<N;j++){const[x1,y1]=nodes[j],[x2,y2]=nodes[j+1],L=Math.hypot(x2-x1,y2-y1);P.push({x1,y1,L,c:(x2-x1)/L,s:(y2-y1)/L,mx:(x1+x2)/2,my:(y1+y2)/2})}
+ const inf=(px,py,p,self)=>{const dx=px-p.x1,dy=py-p.y1,xl=dx*p.c+dy*p.s,yl=self?0:-dx*p.s+dy*p.c;
+  const lg=0.25/Math.PI*Math.log((xl*xl+yl*yl)/((xl-p.L)**2+yl*yl)),be=self?0.5:(Math.atan2(yl,xl-p.L)-Math.atan2(yl,xl))/(2*Math.PI);
+  return[lg*p.c-be*p.s,lg*p.s+be*p.c,be*p.c+lg*p.s,be*p.s-lg*p.c]};
+ const n=N+1,M=Array.from({length:n},()=>new Float64Array(n+1)),T=P.map((pi,i)=>P.map((pj,j)=>inf(pi.mx,pi.my,pj,i===j)));
+ for(let i=0;i<N;i++){const nx=-P[i].s,ny=P[i].c;for(let j=0;j<N;j++){const k=T[i][j];M[i][j]=k[0]*nx+k[1]*ny;M[i][N]+=k[2]*nx+k[3]*ny}M[i][n]=-(Ux*nx+Uy*ny)}
+ for(const i of [0,N-1]){const tx=P[i].c,ty=P[i].s;for(let j=0;j<N;j++){const k=T[i][j];M[N][j]+=k[0]*tx+k[1]*ty;M[N][N]+=k[2]*tx+k[3]*ty}M[N][n]-=Ux*tx+Uy*ty}
+ for(let c=0;c<n;c++){let pv=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[pv][c]))pv=r;[M[c],M[pv]]=[M[pv],M[c]];for(let r=c+1;r<n;r++){const f=M[r][c]/M[c][c];if(f)for(let k=c;k<=n;k++)M[r][k]-=f*M[c][k]}}
+ const X=new Float64Array(n);for(let r=n-1;r>=0;r--){let s=M[r][n];for(let k=r+1;k<n;k++)s-=M[r][k]*X[k];X[r]=s/M[r][r]}
+ const g=X[N];let per=0;for(const p of P)per+=p.L;
+ const vel=(x,y)=>{let u=Ux,v=Uy;for(let j=0;j<N;j++){const k=inf(x,y,P[j],false),q=X[j];u+=q*k[0]+g*k[2];v+=q*k[1]+g*k[3]}return[u,v]};
+ return{vel,CL:2*g*per}}
+function build(){
+ const n=40,up=[],lo=[];
+ for(let i=0;i<=n;i++){const b=i/n*Math.PI,x=(1-Math.cos(b))/2;const t=5*0.15*(0.2969*Math.sqrt(x)-0.126*x-0.3516*x*x+0.2843*x**3-0.1036*x**4);const c=camber(x);up.push([x,c+t]);lo.push([x,c-t])}
+ foil=up.concat(lo.slice().reverse());
+ PAN=panelSolve(lo.slice().reverse().concat(up.slice(1)),aoa);CL=PAN.CL;
+ $('clV').textContent=(Math.abs(CL)<0.005?0:CL).toFixed(2);$('aoaV').textContent=aoa+'°';$('morphV').textContent=Math.round(morph*1000)/10+'% chord';
+}
+function vel(x,y){return PAN.vel(x,y)} // body frame, free stream at the angle of attack
+function inFoil(x,y){if(x<0||x>1||Math.abs(y)>0.2)return false;let ins=false;for(let i=0,j=foil.length-1;i<foil.length;j=i++){const[xi,yi]=foil[i],[xj,yj]=foil[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)ins=!ins}return ins}
+function toPx(x,y){const sc=W/(S.x1-S.x0);return[(x-S.x0)*sc,H/2-y*sc]}
+// airfoil pitches nose-up about quarter chord; free stream stays horizontal
+function b2w(x,y){const a=aoa*Math.PI/180,c=Math.cos(a),s=Math.sin(a),dx=x-0.25;return[0.25+dx*c+y*s,-dx*s+y*c]}
+function w2b(x,y){const a=aoa*Math.PI/180,c=Math.cos(a),s=Math.sin(a),dx=x-0.25;return[0.25+dx*c-y*s,dx*s+y*c]}
+function velW(x,y){const a=aoa*Math.PI/180,c=Math.cos(a),s=Math.sin(a);const[bx,by]=w2b(x,y);const[u,v]=vel(bx,by);return[u*c+v*s,-u*s+v*c]}
+function tb(x,y){const[wx,wy]=b2w(x,y);return toPx(wx,wy)}
+function seed(p,start){p.x=start?S.x0+Math.random()*(S.x1-S.x0):S.x0-Math.random()*0.1;p.y=(Math.random()-0.5)*(H/(W/(S.x1-S.x0)))*1.05;p.age=0}
+function resize(){const r=cv.getBoundingClientRect();dpr=Math.min(2,window.devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);parts=Array.from({length:Math.round(Math.min(700,W*1.1))},()=>{const p={};seed(p,true);return p});ctx.clearRect(0,0,W,H)}
+const PAL=[];function color(s){const t=Math.max(0,Math.min(1,(s-0.6)/0.9)),k=Math.round(t*40);if(PAL[k])return PAL[k];const u=k/40;return PAL[k]=colorAt(u)}
+function colorAt(t){return t<0.5?`hsl(${215-30*t*2},75%,${48+8*t}%)`:`hsl(${185-185*(t-0.5)*2},80%,${52-4*(t-.5)}%)`}
+let INK='#14191d',BG='#fff';function readTheme(){const b=getComputedStyle(document.body);INK=b.color;BG=b.backgroundColor}
+function drawFoil(){ctx.beginPath();foil.forEach(([x,y],i)=>{const[px,py]=tb(x,y);i?ctx.lineTo(px,py):ctx.moveTo(px,py)});ctx.closePath();ctx.fillStyle=BG;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=INK;ctx.stroke();
+ ctx.setLineDash([5,4]);ctx.lineWidth=1;ctx.beginPath();for(let i=0;i<=40;i++){const x=i/40,[px,py]=tb(x,camber(x));i?ctx.lineTo(px,py):ctx.moveTo(px,py)}ctx.stroke();ctx.setLineDash([]);
+ ctx.fillStyle=INK;ctx.font='13px Barlow, sans-serif';const[lx,ly]=tb(0.78,-0.09-morph);ctx.fillText('morphing aft 25%',lx-10,ly+14);
+ const[fx,fy]=toPx(S.x0+0.06,0.0);const a=aoa*Math.PI/180;ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(fx,fy);ctx.lineTo(fx+40,fy);ctx.stroke();ctx.fillText('free stream',fx,fy+18);
+}
+function staticLines(){ctx.clearRect(0,0,W,H);for(let j=-10;j<=10;j++){let x=S.x0,y=j*0.06;ctx.beginPath();const[px,py]=toPx(x,y);ctx.moveTo(px,py);for(let s=0;s<420;s++){const[u,v]=velW(x,y);const sp=Math.hypot(u,v);x+=u/sp*0.009;y+=v/sp*0.009;const[qx,qy]=toPx(x,y);ctx.lineTo(qx,qy);if(x>S.x1)break}ctx.strokeStyle=color(1.1);ctx.lineWidth=1.2;ctx.stroke()}drawFoil()}
+let heroOn=true,heroRaf=0,heroLast=0;
+function heroKick(){if(!reduce&&!heroRaf&&heroOn&&!dlg.open){heroLast=0;heroRaf=requestAnimationFrame(step)}}
+function step(now){heroRaf=0;if(!heroOn||dlg.open)return;const sc=heroLast?Math.min(3,(now-heroLast)/16.67):1;heroLast=now;
+ ctx.globalCompositeOperation='destination-out';ctx.fillStyle='rgba(0,0,0,0.12)';ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';
+ const dt=0.006*sc;for(const p of parts){const[u1,v1]=velW(p.x,p.y);const mx=p.x+u1*dt/2,my=p.y+v1*dt/2;const[u,v]=velW(mx,my);const[a,b]=toPx(p.x,p.y);p.x+=u*dt;p.y+=v*dt;p.age++;const[c,d]=toPx(p.x,p.y);const sp=Math.hypot(u,v);
+ ctx.strokeStyle=color(sp);ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke();
+ const[bx,by]=w2b(p.x,p.y);if(p.x>S.x1||Math.abs(p.y)>1.2||p.age>900||inFoil(bx,by))seed(p,false)}
+ drawFoil();heroRaf=requestAnimationFrame(step)}
+readTheme();build();resize();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{readTheme();if(reduce)staticLines()});
+new IntersectionObserver(es=>{heroOn=es[0].isIntersecting;heroKick()}).observe(cv);
+dlg.addEventListener('close',heroKick);
+const ro=new ResizeObserver(()=>{resize();if(reduce)staticLines()});ro.observe(cv);
+$('aoa').addEventListener('input',e=>{aoa=+e.target.value;build();if(reduce)staticLines()});
+$('morph').addEventListener('input',e=>{morph=+e.target.value/100;build();if(reduce)staticLines()});
+if(reduce)staticLines();else heroKick();
+}
+</script>
+</body>
+</html>
